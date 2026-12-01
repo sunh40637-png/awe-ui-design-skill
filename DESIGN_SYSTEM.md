@@ -13,10 +13,11 @@ Standardize every AWE mobile UI screen across Figma design specs and HTML/CSS pr
 - **Iconography**: Official [Phosphor Icons](https://phosphoricons.com) in **`regular`** weight by default, with **`fill`** used purposefully for solid focal anchors (system badges, notification strip icons, search clear buttons, active Tab Bar). Secondary list pages default to clean text-only rows without decorative leading icons.
 - **Brand Logos**: Use official RGB assets in `assets/logos/`. Preserve aspect ratio (`object-fit: contain`), never stretch/distort/split; use `-white` variants strictly on brand-red `#FF304D` or dark `#333333` surfaces.
 - **Spacing & Radii**: 5pt base grid (`1, 5, 10, 15, 20, 25, 30, 35px`); allowed radii (`2, 4, 6, 8, 12, 16px`, plus `9999px`/`50%` for circles/pills). Symmetrical `15px` inset separators (`left: 15px; right: 15px`) inside grouped cards.
-- **Surface Strategy & Stroke Restraint**:
+- **Surface Strategy, Stroke Restraint & Micro-UX**:
   - Use **Full-Bleed White Canvas** (`#FFFFFF`) for high-frequency homogeneous lists (Message Lists, Feeds), **Pure White Reading Surface** for editorial guides, and **Inset Grouped Cards** (`#F3F3F5` + `#FFFFFF` `corners-12`) for multi-group settings/forms.
   - **Never add solid `1px` borders (`color/other/imag_stroke`) around avatars**; reserve `imag_stroke` strictly for large white-background listing/cover photos or QR cards.
   - **Never add redundant top/bottom borders** to tinted full-bleed notification strips.
+  - **Progressive Timestamps**: Format mobile list dates progressively (`HH:mm` / `昨天` / `星期X` / `MM/DD` / `YY/MM/DD`) with SF Pro `tabular-nums` instead of wide raw `YYYY-MM-DD` strings.
   - Always set `min-height: 0` + `flex-shrink: 0` on scroll container children.
 - **Copy Hygiene**: Fix obvious typos, OCR garble, or punctuation errors directly in the UI output, explicitly report adjustments and ask whether any item needs reverting; treat no reply in subsequent turns as default acceptance.
 
