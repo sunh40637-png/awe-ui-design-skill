@@ -1,0 +1,123 @@
+/* AWE iOS Design System Tokens (Light Mode Only - Mode 1) */
+:root {
+  --awe-font-sans: -apple-system, "SF Pro Text", "SF Pro Display", "PingFang SC", "Hiragino Sans GB", sans-serif;
+  --awe-font-cn: "PingFang SC", -apple-system, sans-serif;
+  --awe-font-en-num: -apple-system, "SF Pro Text", "SF Pro Display", sans-serif;
+
+  /* Corner Radius */
+  --awe-radius-2: 2px;
+  --awe-radius-4: 4px;
+  --awe-radius-6: 6px;
+  --awe-radius-8: 8px;
+  --awe-radius-12: 12px;
+  --awe-radius-16: 16px;
+  --awe-radius-full: 9999px;
+
+  /* Spacing (5pt base grid) */
+  --awe-space-1: 1px;
+  --awe-space-a: 5px;
+  --awe-space-2a: 10px;
+  --awe-space-3a: 15px;
+  --awe-space-4a: 20px;
+  --awe-space-5a: 25px;
+  --awe-space-6a: 30px;
+  --awe-space-7a: 35px;
+
+  /* iOS HIG Native Geometry (375 x 812) */
+  --awe-ios-width: 375px;
+  --awe-ios-height: 812px;
+  --awe-ios-status-bar-h: 44px;
+  --awe-ios-nav-bar-h: 44px;
+  --awe-ios-tab-bar-h: 49px;
+  --awe-ios-home-indicator-h: 34px;
+  --awe-ios-min-tap: 44px;
+  --awe-ios-switch-w: 51px;
+  --awe-ios-switch-h: 31px;
+  --awe-ios-switch-thumb: 27px;
+
+  /* Primitive Neutrals (100=Darkest -> 1000=White) */
+  --awe-neutral-100: #222222;
+  --awe-neutral-200: #333333;
+  --awe-neutral-300: #555555;
+  --awe-neutral-400: #666666;
+  --awe-neutral-500: #999999;
+  --awe-neutral-600: #CCCCCC;
+  --awe-neutral-700: #E6E6E6;
+  --awe-neutral-800: #F5F5F5;
+  --awe-neutral-900: #F3F3F5;
+  --awe-neutral-1000: #FFFFFF;
+
+  /* Primitive Palettes */
+  --awe-purple-100: #F7F3FF; --awe-purple-200: #EFE7FF; --awe-purple-300: #DDCCFF; --awe-purple-400: #CAACFF; --awe-purple-500: #B686FF; --awe-purple-600: #9E4EFF; --awe-purple-700: #8D46E4; --awe-purple-800: #7A3CC6; --awe-purple-900: #6431A1; --awe-purple-1000: #472372;
+  --awe-brand-100: #FFF2F3; --awe-brand-200: #FFE5E7; --awe-brand-300: #FFC8CB; --awe-brand-400: #FFA6AC; --awe-brand-500: #FF7A85; --awe-brand-600: #FF304D; --awe-brand-700: #E42B45; --awe-brand-800: #C6253C; --awe-brand-900: #A11E31; --awe-brand-1000: #721522;
+  --awe-red-100: #FFF4F2; --awe-red-200: #FFE8E5; --awe-red-300: #FFCEC8; --awe-red-400: #FFB1A5; --awe-red-500: #FF8E79; --awe-red-600: #FF5E2E; --awe-red-700: #E45429; --awe-red-800: #C64924; --awe-red-900: #A13B1D; --awe-red-1000: #722A15;
+  --awe-orange-100: #FFF5F2; --awe-orange-200: #FEEAE4; --awe-orange-300: #FDD2C6; --awe-orange-400: #FCB8A2; --awe-orange-500: #FB9A73; --awe-orange-600: #FA730C; --awe-orange-700: #E0670B; --awe-orange-800: #C25909; --awe-orange-900: #9E4908; --awe-orange-1000: #703305;
+  --awe-yellow-100: #FFF8F2; --awe-yellow-200: #FFF0E4; --awe-yellow-300: #FFE0C6; --awe-yellow-400: #FFCEA2; --awe-yellow-500: #FFBB74; --awe-yellow-600: #FFA616; --awe-yellow-700: #E49414; --awe-yellow-800: #C68111; --awe-yellow-900: #A1690E; --awe-yellow-1000: #724A0A;
+  --awe-green-100: #F2FBF5; --awe-green-200: #E4F6EA; --awe-green-300: #C6EDD3; --awe-green-400: #A2E3B9; --awe-green-500: #73D99A; --awe-green-600: #0BC068; --awe-green-700: #11B968; --awe-green-800: #0FA05A; --awe-green-900: #0C8349; --awe-green-1000: #085D34;
+  --awe-blue-100: #F2F5FE; --awe-blue-200: #E5EBFD; --awe-blue-300: #C7D6FB; --awe-blue-400: #A4BEF9; --awe-blue-500: #77A3F7; --awe-blue-600: #2582F5; --awe-blue-700: #2174DB; --awe-blue-800: #1D65BE; --awe-blue-900: #17529B; --awe-blue-1000: #113A6E;
+
+  /* Semantic Text */
+  --awe-text-sub-arbnb: var(--awe-neutral-100);
+  --awe-text-title: var(--awe-neutral-200);
+  --awe-text-body-primary: var(--awe-neutral-200);
+  --awe-text-body-secondary: var(--awe-neutral-300);
+  --awe-text-secondary: var(--awe-neutral-400);
+  --awe-text-explain: var(--awe-neutral-500);
+  --awe-text-waiting: var(--awe-red-600);
+  --awe-text-correct: var(--awe-green-700);
+  --awe-text-warning: var(--awe-brand-600);
+  --awe-text-button-white: var(--awe-neutral-1000);
+  --awe-text-button-brand: var(--awe-brand-600);
+  --awe-text-tag-brand: var(--awe-brand-600);
+  --awe-text-price-brand: var(--awe-brand-600);
+  --awe-text-link: var(--awe-blue-600);
+
+  /* Semantic Button */
+  --awe-btn-bg-black: var(--awe-neutral-200);
+  --awe-btn-bg-black-pressed: var(--awe-neutral-300);
+  --awe-btn-bg-black-disabled: var(--awe-neutral-700);
+  --awe-btn-bg-white: var(--awe-neutral-1000);
+  --awe-btn-bg-white-pressed: var(--awe-neutral-900);
+  --awe-btn-bg-white-disabled: var(--awe-neutral-1000);
+  --awe-btn-bg-brand: var(--awe-brand-600);
+  --awe-btn-bg-brand-pressed: var(--awe-brand-700);
+  --awe-btn-bg-brand-disabled: var(--awe-brand-200);
+  --awe-btn-stroke-brand: var(--awe-brand-600);
+  --awe-btn-stroke-brand-pressed: var(--awe-brand-700);
+  --awe-btn-stroke-brand-disabled: var(--awe-brand-200);
+  --awe-btn-bg-neutral: #F7F7F7;
+
+  /* Semantic Icon */
+  --awe-icon-black: var(--awe-neutral-200);
+  --awe-icon-white: var(--awe-neutral-1000);
+  --awe-icon-brand: var(--awe-brand-600);
+  --awe-icon-ashen: var(--awe-neutral-400);
+  --awe-icon-arbnb: var(--awe-neutral-100);
+  --awe-icon-explain: #C0CAD1;
+
+  /* Semantic Tag */
+  --awe-tag-bg-1: var(--awe-purple-600);
+  --awe-tag-bg-3: var(--awe-brand-600);
+  --awe-tag-bg-4: var(--awe-red-600);
+  --awe-tag-bg-5: var(--awe-orange-600);
+  --awe-tag-bg-6: var(--awe-yellow-600);
+  --awe-tag-bg-7: var(--awe-green-600);
+  --awe-tag-bg-11: var(--awe-blue-600);
+  --awe-tag-text-white: var(--awe-neutral-1000);
+  --awe-tag-stroke: var(--awe-neutral-600);
+  --awe-tag-bg: var(--awe-neutral-800);
+  --awe-tag-studentapt: #963434;
+  --awe-tag-studentapt-bg: #F7E7E7;
+  --awe-tag-events: #6D300D;
+  --awe-tag-events-bg: #F7EDE7;
+
+  /* Semantic Surfaces */
+  --awe-bg-page: var(--awe-neutral-900);
+  --awe-bg-card-white: var(--awe-neutral-1000);
+  --awe-bg-mark: rgba(10, 12, 14, 0.5);
+  --awe-color-imag-stroke: var(--awe-neutral-700);
+  --awe-bg-card-nested: var(--awe-neutral-800);
+  --awe-color-line: var(--awe-neutral-700);
+  --awe-bg-toast: rgba(10, 12, 14, 0.75);
+  --awe-bg-card-tinted: #F5F8FA;
+}
