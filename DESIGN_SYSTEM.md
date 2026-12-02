@@ -16,9 +16,9 @@ Standardize every AWE mobile UI screen across Figma design specs and HTML/CSS pr
 - **Surface Strategy, Screen Utilization & Visual-First Restraint**:
   - **Context-Adaptive Gutters**: Use `10px` (`spacing 2a`) outer margins on IM chats (`285px` bubble width), feeds, notifications, and dense forms (`355px` cards); reserve `15px` (`spacing 3a`) for airy settings/reading pages.
   - Use **Full-Bleed White Canvas** (`#FFFFFF`) for high-frequency homogeneous lists (Message Lists, Feeds), **Pure White Reading Surface** for editorial guides, and **Inset Grouped Cards** (`#F3F3F5` + `#FFFFFF` `corners-12`) for multi-group settings/forms.
-  - **WeChat Mini Program Capsule Safe Zone**: Keep the top-right `87 x 32px` nav bar area strictly clear for the system capsule; align left controls (`<`, concise city label without redundant country) on the `32px` centerline; keep Sidebar History triggers in the habitual top-left canvas area below the back-bar.
-  - **Show, Don't Tell**: Prefer restrained visual state cues (a `6–7px` unread/unfilled dot, soft `#F2F3F5` active row + semibold text for current conversation, calm active pill style) over verbose status text badges (`建议填写`, `已选 3 项`, `当前`).
-  - **Complete Loops & Input Ergonomics**: Preference/filter sheets always provide `重置` + `确定` so users can edit or clear back to empty; chat/AI composers use auto-expanding multi-line `<textarea>` (1–4 lines).
+  - **Default Deliverable & WeChat Mini Program Capsule Chrome**: Default to standalone offline-ready `375 x 812` HTML/CSS prototypes with the authentic `87 x 32px` WeChat Mini Program capsule (`··· | ◎`) in the top-right of the `44px` nav bar; align `<`, concise city label (e.g. `伦敦`), and any adjacent `32 x 32px` circular capsule-bordered icon (such as History `8px` left of the capsule) on the exact `32px` centerline.
+  - **Show, Don't Tell**: Prefer restrained visual state cues (a `7px` unread/unfilled dot that disappears into normal chip weight once filled; soft `#F2F3F5` active row + semibold text for current conversation) over verbose status text badges (`建议填写`, `已选 3 项`, `当前`).
+  - **Complete Loops & Mobile AI/IM Ergonomics**: Preference sheets use dynamic `暂不填写` ↔ `重置` + `确定`; AI chats support streaming output + Stop (`■`) button, progressive timestamps, Like/Dislike/Copy/Regenerate actions, rich Apartment & Advisor cards, two-step new-chat confirmation, and auto-expanding multi-line `<textarea>` (1–4 lines) with hidden mobile scrollbars.
   - **Never add solid `1px` borders (`color/other/imag_stroke`) around avatars**; reserve `imag_stroke` strictly for large white-background listing/cover photos or QR cards.
   - **Never add redundant top/bottom borders** to tinted full-bleed notification strips.
   - **Progressive Timestamps**: Format mobile list dates progressively (`HH:mm` / `昨天` / `星期X` / `MM/DD` / `YY/MM/DD`) with SF Pro `tabular-nums` instead of wide raw `YYYY-MM-DD` strings.
@@ -27,6 +27,7 @@ Standardize every AWE mobile UI screen across Figma design specs and HTML/CSS pr
 
 ## Files in This Repository
 
+- `references/PRODUCT_MEMORY.md`: Internal AWE product context, default HTML + WeChat Mini Program Capsule output rules, copy tone, and interaction preferences (loaded automatically on first skill invocation).
 - `assets/awe-tokens.css`: Complete 1:1 CSS custom properties stylesheet (80 primitive + 69 semantic tokens).
 - `assets/logos/`: 8 official Awehome / 集好家 RGB brand logo files.
 - `scripts/audit_ui.py`: Automated compliance validator for generated HTML/CSS screens.
