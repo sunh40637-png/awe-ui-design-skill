@@ -68,7 +68,9 @@ GitHub 无法直接预览 HTML 文件，下方为仓库内 **5 个代表性二�
 #### 场景 A：首次接入并生成一个新页面（最常用）
 直接把页面里的文字信息（哪怕是粗糙的草稿、OCR 文本或产品文档）粘贴给 Agent：
 ```text
-请先加载并严格遵循 awe-ios-design-system 规范（以及 references/PRODUCT_MEMORY.md 产品记忆）。
+请先读取并严格遵循我们团队的 AWE 移动端设计规范仓库：
+https://github.com/sunh40637-png/awe-ui-design-skill
+（重点加载 DESIGN_SYSTEM.md、references/PRODUCT_MEMORY.md、assets/awe-tokens.css 与 assets/ios-chrome/ 原生 iOS SVG）
 帮我设计一个【页面名称，例如：我的收藏 / 预约看房表单 / 优惠券列表】页面，默认输出纯平 375×812、带微信小程序胶囊的独立 HTML 交互原型。
 
 页面包含以下信息：
@@ -127,7 +129,9 @@ python3 scripts/audit_ui.py examples/01-city-selector.html
 Tell your agent (recommended: **Gemini 4 Neon**):
 
 ```text
-Load and follow awe-ios-design-system (including references/PRODUCT_MEMORY.md).
+Read and strictly follow our AWE mobile design system repository:
+https://github.com/sunh40637-png/awe-ui-design-skill
+(Load DESIGN_SYSTEM.md, references/PRODUCT_MEMORY.md, assets/awe-tokens.css, and assets/ios-chrome/ native iOS SVGs.)
 Design a standalone flat 375×812 HTML/CSS interactive prototype with WeChat Mini Program capsule chrome for [Page Name], using the following content:
 ...
 ```
