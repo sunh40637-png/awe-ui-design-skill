@@ -841,6 +841,35 @@
       body { padding: 0 !important; margin: 0 !important; background: #FFFFFF !important; align-items: flex-start !important; justify-content: flex-start !important; }
     }
   </style>
+  <style>
+    html.shot-mode,
+    html.shot-mode body {
+      width: 375px !important;
+      height: 812px !important;
+      min-height: 0 !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      background: #FFFFFF !important;
+      display: block !important;
+      overflow: hidden !important;
+    }
+    html.shot-mode .ios-device {
+      margin: 0 !important;
+      position: fixed !important;
+      top: 0 !important;
+      left: 0 !important;
+      width: 375px !important;
+      height: 812px !important;
+      border-radius: 0 !important;
+      border: none !important;
+      box-shadow: none !important;
+    }
+  </style>
+  <script>
+    if (location.search.indexOf('shot=1') !== -1) {
+      document.documentElement.classList.add('shot-mode');
+    }
+  </script>
 </head>
 <body>
   <main class="ios-device" aria-label="Awehome AI 找房助手 v8">

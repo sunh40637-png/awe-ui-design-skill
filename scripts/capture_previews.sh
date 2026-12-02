@@ -43,7 +43,7 @@ for name in "${PAGES[@]}"; do
     --force-device-scale-factor=3 \
     --virtual-time-budget=3000 \
     --screenshot="$OUT_DIR/$name.png" \
-    "file://$EX_DIR/$name.html" >/dev/null 2>&1
+    "file://$EX_DIR/$name.html?shot=1" >/dev/null 2>&1
 done
 
 echo "✅ 全部 5 张 3x 高清预览图已生成到 examples/previews/："
