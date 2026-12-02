@@ -11,7 +11,11 @@
 - **Default Deliverable (Flat Figma-Ready Artboard)**:
   - Always generate a **standalone, offline-ready HTML/CSS interactive prototype (`375 x 812` logical viewport)** by default.
   - **Zero Outer Mockup Shell**: NEVER put `border-radius`, `border`, or `box-shadow` on `.ios-device` — always render a pure flat `375 x 812` artboard (`border-radius: 0; border: none; box-shadow: none;`) so Figma imports stay clean.
-  - **Default to WeChat Mini Program Chrome**: Always include the authentic **`87 x 32px` WeChat Mini Program Capsule (`··· | ◎`)** in the top-right of the `44px` navigation bar, aligning left-side controls (`<` Back, concise City label) and any adjacent `32 x 32px` circular capsule-bordered icon on the exact same `32px` vertical centerline.
+- **Default to WeChat Mini Program Chrome (Mandatory Default)**: Always include the authentic **`87 x 32px` WeChat Mini Program Capsule (`··· | ◎`)** in the top-right of the `44px` navigation bar (unless pure native iOS App chrome is explicitly requested), keeping its safe zone clear (`margin-right: 95px` for adjacent right-side icons) and aligning left-side controls (`<` Back, concise City label) on the exact same `32px` vertical centerline.
+- **Contextual Invocation (特殊情况特殊分析，禁止教条堆砌)**:
+  - **Logos**: Only use on brand-identity screens (About Us, Contact Us, Login/Splash) — never force onto Settings, City Picker, Search Results, or IM Chat.
+  - **IP / Mascot (Beiji 贝吉)**: Only use on AI Finder, onboarding welcomes, or warm empty states — never force onto utility forms or lists.
+  - **Row Icons**: Keep Settings/Profile/Form rows text-only by default; use subtle category icons only for mixed-entity search results or notifications.
 
 ## 2. Figma Variable Binding & Native iOS Chrome Handoff
 

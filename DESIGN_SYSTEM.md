@@ -7,9 +7,14 @@ Standardize every internal AWE / Awehome (`集好家全球租`) **secondary func
 - **Secondary Functional Pages Only**: Designed for Search, City Picker, Search Results, Lists, Forms, Settings, Personal Center, Profile, Contact Us, Message Lists, IM Chats, AI Finder, Roommate Finder, Details, and Modals. **Do NOT use for Level-1 marketing or creative community hero pages.**
 - **Flat `375 x 812` Artboard (Zero Mockup Shell)**: NEVER add outer `border-radius`, `border`, or `box-shadow` to `.ios-device` — output a pure flat `375 x 812` frame (`border-radius: 0; border: none; box-shadow: none;`).
 - **Mandatory Inline `/* Figma Variable: ... */` Comments**: Every `:root` CSS custom property (colors, spacing, radii) MUST include its exact Figma Variable name comment (e.g., `/* Figma Variable: color/text/title */`) and every text selector its official Text Style (`/* F17s */`–`/* F10r */`) so Figma MCP / Antigravity can bind real Figma Variables 1:1.
-- **Official Native iOS System Controls**: Use AWE's official SVGs (`iOS 状态栏.svg` / `唯一底部系统安全区.svg`, color-adjustable) and tag them with native component node IDs in `设计规范_c` (`K3PpdnqVjZ1AlHTyPLLDCe`):
+- **Official Native iOS System Controls**: Use AWE's official SVGs (`assets/ios-chrome/ios-status-bar.svg` / `ios-home-indicator.svg`, tinted via `currentColor`) and tag them with native component node IDs in `设计规范_c` (`K3PpdnqVjZ1AlHTyPLLDCe`):
   - Status Bar: `data-figma-native-chrome="7088-8806"`
   - Home Indicator: `data-figma-native-chrome="7088-8807"`
+- **Mandatory Default WeChat Mini Program Capsule (`87 x 32px`, `··· | ◎`)**: Always include the capsule in the top-right of the `44px` nav bar unless pure native iOS App chrome is explicitly requested; keep adjacent right-side action buttons `8px` left of the capsule (`margin-right: 95px`).
+- **Contextual Invocation & Anti-Over-Application (特殊情况特殊分析)**:
+  - **Brand Logos**: Only place on brand-identity pages (About Us, Contact Us, Login/Splash, Brand Footer) — never force onto utility pages (Settings, City Picker, Search Results, IM Chat).
+  - **IP / Mascot (Beiji 贝吉)**: Only invoke on AI Finder, onboarding welcomes, or warm empty states — never force onto standard forms, settings, or lists.
+  - **Leading Row Icons**: Default to clean text-only rows on Settings/Profile/Forms; use subtle `28x28` category icons only when disambiguating mixed-entity lists (e.g., Search Results) or notifications.
 
 ## Core Constraints
 
