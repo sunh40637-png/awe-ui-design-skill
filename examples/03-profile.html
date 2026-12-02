@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=375, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>AWE · 设置 (375×812 iOS)</title>
+  <title>AWE · 我的资料 v3 (克制极简版 · Phosphor Regular · 375×812)</title>
   <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/regular/style.css" />
   <style>
     /* ==========================================================================
@@ -55,24 +55,33 @@
       --awe-neutral-1000: #FFFFFF; /* Figma Variable: 0 Neutral/1000 */
 
       /* Primitive Accents */
+      --awe-brand-100: #FFF2F3;
       --awe-brand-600: #FF304D;
       --awe-brand-700: #E42B45;
+      --awe-red-100: #FFF4F2;
+      --awe-red-600: #FF5E2E;
 
       /* Semantic Text */
+      --awe-text-sub-arbnb: var(--awe-neutral-100); /* Figma Variable: color/text/sub-arbnb */
       --awe-text-title: var(--awe-neutral-200); /* Figma Variable: color/text/title */
       --awe-text-body-primary: var(--awe-neutral-200); /* Figma Variable: color/text/body_primary */
+      --awe-text-body-secondary: var(--awe-neutral-300); /* Figma Variable: color/text/body_secondary */
       --awe-text-secondary: var(--awe-neutral-400); /* Figma Variable: color/text/secondary */
       --awe-text-explain: var(--awe-neutral-500); /* Figma Variable: color/text/explain */
-      --awe-text-warning: var(--awe-brand-600); /* Figma Variable: color/text/warning */
+      --awe-text-waiting: var(--awe-red-600); /* Figma Variable: color/text/waiting */
       --awe-text-button-white: var(--awe-neutral-1000); /* Figma Variable: color/text/button_white */
+      --awe-text-button-brand: var(--awe-brand-600); /* Figma Variable: color/text/button_brand */
 
       /* Semantic Button */
       --awe-btn-bg-white: var(--awe-neutral-1000); /* Figma Variable: color/button/backgrond_white */
       --awe-btn-bg-white-pressed: var(--awe-neutral-900); /* Figma Variable: color/button/backgrond_white_pressed */
+      --awe-btn-bg-brand: var(--awe-brand-600); /* Figma Variable: color/button/backgrond_brand */
+      --awe-btn-bg-brand-pressed: var(--awe-brand-700); /* Figma Variable: color/button/backgrond_brand_pressed */
 
       /* Semantic Icon */
+      --awe-icon-white: var(--awe-neutral-1000); /* Figma Variable: color/icon/white */
+      --awe-icon-brand: var(--awe-brand-600); /* Figma Variable: color/icon/brand */
       --awe-icon-arbnb: var(--awe-neutral-100); /* Figma Variable: color/icon/arbnb */
-      --awe-icon-ashen: var(--awe-neutral-400); /* Figma Variable: color/icon/ashen */
       --awe-icon-explain: #C0CAD1; /* Figma Variable: color/icon/explain */
 
       /* Semantic Surfaces */
@@ -82,6 +91,7 @@
       --awe-bg-mark: rgba(10, 12, 14, 0.5); /* Figma Variable: color/other/mark */
       --awe-bg-toast: rgba(10, 12, 14, 0.75); /* Figma Variable: color/other/toast */
       --awe-color-line: var(--awe-neutral-700); /* Figma Variable: color/other/line */
+      --awe-color-imag-stroke: var(--awe-neutral-700); /* Figma Variable: color/other/imag_stroke */
 
       /* Preview Stage */
       --awe-stage-bg: #E6E6E6;
@@ -121,7 +131,7 @@
       box-shadow: none; /* Flat Figma Artboard: no outer drop shadow */
     }
 
-    /* Top Chrome */
+    /* Top Chrome: Status Bar (44px) + Navigation Bar (44px) */
     .ios-header {
       background-color: var(--awe-bg-card-white);
       border-bottom: var(--awe-space-1) solid var(--awe-color-line);
@@ -190,12 +200,12 @@
       line-height: 22px;
     }
 
-    /* Scrollable Content */
+    /* Scrollable Body */
     .scroll-content {
       flex: 1;
       min-height: 0;
       overflow-y: auto;
-      padding: var(--awe-space-3a);
+      padding: var(--awe-space-4a) var(--awe-space-3a) var(--awe-space-4a);
       display: flex;
       flex-direction: column;
       gap: var(--awe-space-3a);
@@ -207,6 +217,62 @@
 
     .scroll-content::-webkit-scrollbar {
       display: none;
+    }
+
+    /* Quiet Centered Avatar Header */
+    .avatar-header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--awe-space-2a);
+      padding-bottom: var(--awe-space-a);
+    }
+
+    .avatar-btn {
+      position: relative;
+      width: 72px;
+      height: 72px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .avatar-circle {
+      width: 72px;
+      height: 72px;
+      border-radius: var(--awe-radius-full);
+      background-color: var(--awe-bg-card-white);
+      border: var(--awe-space-1) solid var(--awe-color-imag-stroke);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--awe-text-sub-arbnb);
+      font-family: var(--awe-font-en-num);
+      font-size: 26px;
+      font-weight: 600;
+    }
+
+    .avatar-cam {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 24px;
+      height: 24px;
+      border-radius: var(--awe-radius-full);
+      background-color: var(--awe-neutral-200);
+      border: 2px solid var(--awe-bg-page);
+      color: var(--awe-icon-white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      line-height: 1;
+    }
+
+    .avatar-hint {
+      font-size: 12px;
+      color: var(--awe-text-explain);
     }
 
     /* Inset Grouped Card */
@@ -222,7 +288,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: var(--awe-space-2a);
+      gap: var(--awe-space-3a);
       background-color: var(--awe-btn-bg-white);
       position: relative;
       cursor: pointer;
@@ -246,16 +312,9 @@
 
     .row-left {
       display: flex;
-      align-items: center;
-      gap: var(--awe-space-2a);
+      flex-direction: column;
+      gap: var(--awe-space-1);
       min-width: 0;
-    }
-
-    .row-icon {
-      font-size: 19px;
-      line-height: 1;
-      color: var(--awe-icon-ashen);
-      flex-shrink: 0;
     }
 
     .row-label {
@@ -263,6 +322,15 @@
       font-weight: 400;
       color: var(--awe-text-body-primary);
       line-height: 21px;
+      flex-shrink: 0;
+    }
+
+    .row-sub {
+      font-family: var(--awe-font-en-num);
+      font-size: 13px;
+      color: var(--awe-text-secondary);
+      line-height: 18px;
+      word-break: break-all;
     }
 
     .row-right {
@@ -270,44 +338,90 @@
       align-items: center;
       gap: var(--awe-space-a);
       flex-shrink: 0;
+      max-width: 66%;
     }
 
-    .row-val-num {
+    .row-val {
+      font-size: 15px;
+      color: var(--awe-text-secondary);
+      line-height: 21px;
+      text-align: right;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .row-val.en-num {
       font-family: var(--awe-font-en-num);
       font-variant-numeric: tabular-nums;
+    }
+
+    .row-placeholder {
       font-size: 15px;
       color: var(--awe-text-explain);
       line-height: 21px;
+      text-align: right;
     }
 
+    .row-action-brand {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--awe-text-button-brand);
+      line-height: 20px;
+    }
+
+    .email-title-line {
+      display: flex;
+      align-items: center;
+      gap: var(--awe-space-a);
+    }
+
+    .tag-unverified {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--awe-text-waiting);
+      background-color: var(--awe-red-100);
+      padding: var(--awe-space-1) var(--awe-space-a);
+      border-radius: var(--awe-radius-4);
+      line-height: 15px;
+    }
+
+    /* Quiet Multi-line Bio Row */
+    .row.bio-row {
+      align-items: flex-start;
+      padding-top: var(--awe-space-3a);
+      padding-bottom: var(--awe-space-3a);
+    }
+
+    .bio-right {
+      display: flex;
+      align-items: flex-start;
+      justify-content: flex-end;
+      gap: var(--awe-space-a);
+      flex: 1;
+      min-width: 0;
+    }
+
+    .bio-text {
+      font-family: var(--awe-font-en-num);
+      font-size: 15px;
+      color: var(--awe-text-secondary);
+      line-height: 21px;
+      text-align: right;
+      word-break: break-word;
+    }
+
+    /* Phosphor Regular Chevron */
     .chevron {
       font-size: 16px;
       line-height: 1;
       color: var(--awe-icon-explain);
       flex-shrink: 0;
+      margin-top: 2px;
     }
 
-    /* Low-Emphasis Destructive Entry (Separated at Bottom) */
-    .danger-card {
-      margin-top: var(--awe-space-2a);
-    }
-
-    .danger-btn {
-      width: 100%;
-      min-height: 52px;
-      border: none;
-      border-radius: var(--awe-radius-12);
-      background-color: var(--awe-btn-bg-white);
-      color: var(--awe-text-secondary);
-      font-family: var(--awe-font-cn);
-      font-size: 15px;
-      font-weight: 400;
-      cursor: pointer;
-      transition: background-color 0.12s ease;
-    }
-
-    .danger-btn:active {
-      background-color: var(--awe-btn-bg-white-pressed);
+    .row:not(.bio-row) .chevron {
+      margin-top: 0;
     }
 
     /* Home Indicator (34px) */
@@ -328,7 +442,7 @@
       background-color: var(--awe-neutral-100);
     }
 
-    /* Native iOS Action Sheet for Destructive Confirmation */
+    /* Native iOS Action Sheet */
     .sheet-mask {
       position: absolute;
       inset: 0;
@@ -357,7 +471,6 @@
       text-align: center;
       font-size: 13px;
       color: var(--awe-text-explain);
-      line-height: 19px;
       border-bottom: var(--awe-space-1) solid var(--awe-color-line);
     }
 
@@ -368,22 +481,73 @@
       background-color: var(--awe-btn-bg-white);
       font-family: var(--awe-font-sans);
       font-size: 17px;
+      color: var(--awe-text-body-primary);
       cursor: pointer;
+    }
+
+    .action-sheet-btn + .action-sheet-btn {
+      border-top: var(--awe-space-1) solid var(--awe-color-line);
     }
 
     .action-sheet-btn:active {
       background-color: var(--awe-btn-bg-white-pressed);
     }
 
-    .action-sheet-btn.destructive {
-      color: var(--awe-text-warning);
-      font-weight: 500;
-    }
-
     .action-sheet-btn.cancel {
       color: var(--awe-text-title);
       font-weight: 600;
       border-radius: var(--awe-radius-12);
+    }
+
+    /* Native iOS Date Picker Sheet */
+    .picker-panel {
+      background-color: var(--awe-bg-card-white);
+      border-radius: var(--awe-radius-16);
+      padding: var(--awe-space-3a);
+      display: flex;
+      flex-direction: column;
+      gap: var(--awe-space-3a);
+    }
+
+    .picker-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .picker-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--awe-text-title);
+    }
+
+    .picker-cancel {
+      border: none;
+      background: transparent;
+      font-size: 15px;
+      color: var(--awe-text-secondary);
+      cursor: pointer;
+    }
+
+    .picker-confirm {
+      border: none;
+      background: transparent;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--awe-text-button-brand);
+      cursor: pointer;
+    }
+
+    .picker-input {
+      width: 100%;
+      min-height: 44px;
+      border: var(--awe-space-1) solid var(--awe-color-line);
+      border-radius: var(--awe-radius-8);
+      padding: var(--awe-space-2a) var(--awe-space-3a);
+      font-family: var(--awe-font-en-num);
+      font-size: 15px;
+      color: var(--awe-text-body-primary);
+      background-color: var(--awe-bg-card-nested);
     }
 
     /* Toast */
@@ -435,10 +599,14 @@
       height: 16px;
       background: rgba(51, 51, 51, 0.14);
     }
+  
+    @media (max-width: 420px) {
+      body { padding: 0 !important; margin: 0 !important; background: #FFFFFF !important; align-items: flex-start !important; justify-content: flex-start !important; }
+    }
   </style>
 </head>
 <body>
-  <main class="ios-device" aria-label="AWE 设置 375x812">
+  <main class="ios-device" aria-label="AWE 我的资料 克制版 375x812">
     <!-- Top Chrome -->
     <header class="ios-header">
       <div class="ios-status-bar" data-figma-native-chrome="7088-8806" aria-label="iOS 状态栏" style="padding:0;height:44px;color:#333333;">
@@ -459,7 +627,7 @@
         <button class="nav-back-btn" type="button" aria-label="返回" onclick="showToast('返回上一页')">
           <i class="ph ph-caret-left" aria-hidden="true"></i>
         </button>
-        <h1 class="nav-title">设置</h1>
+        <h1 class="nav-title">我的资料</h1>
         <span style="width: var(--awe-ios-min-tap);"></span>
       
         <div class="mp-capsule" aria-hidden="true">
@@ -477,63 +645,121 @@
       </nav>
     </header>
 
-    <!-- Scrollable Body -->
+    <!-- Scrollable Content -->
     <div class="scroll-content">
-      <!-- Group 1: 账号与资料 -->
-      <section class="card-group" aria-label="账号资料">
-        <div class="row" onclick="showToast('进入编辑资料')">
-          <span class="row-label">编辑资料</span>
-          <div class="row-right">
-            <i class="ph ph-caret-right chevron" aria-hidden="true"></i>
-          </div>
-        </div>
-      </section>
-
-      <!-- Group 2: 帮助与支持 -->
-      <section class="card-group" aria-label="帮助与支持">
-        <div class="row" onclick="showToast('进入意见反馈')">
-          <span class="row-label">意见反馈</span>
-          <div class="row-right">
-            <i class="ph ph-caret-right chevron" aria-hidden="true"></i>
-          </div>
-        </div>
-
-        <div class="row" onclick="showToast('进入联系我们')">
-          <span class="row-label">联系我们</span>
-          <div class="row-right">
-            <i class="ph ph-caret-right chevron" aria-hidden="true"></i>
-          </div>
-        </div>
-      </section>
-
-      <!-- Group 3: 协议与关于 -->
-      <section class="card-group" aria-label="协议与关于">
-        <div class="row" onclick="showToast('查看服务&隐私协议')">
-          <span class="row-label">服务&amp;隐私协议</span>
-          <div class="row-right">
-            <i class="ph ph-caret-right chevron" aria-hidden="true"></i>
-          </div>
-        </div>
-
-        <div class="row" onclick="showToast('进入关于集好家')">
-          <span class="row-label">关于集好家</span>
-          <div class="row-right">
-            <i class="ph ph-caret-right chevron" aria-hidden="true"></i>
-          </div>
-        </div>
-
-        <div class="row" onclick="showToast('当前已是最新版本 8.19.4')">
-          <span class="row-label">版本号</span>
-          <div class="row-right">
-            <span class="row-val-num">8.19.4</span>
-          </div>
-        </div>
-      </section>
-
-      <!-- Group 4: 低权重独立放置的注销账号入口 -->
-      <div class="danger-card">
-        <button class="danger-btn" type="button" onclick="openSheet('delete-sheet')">注销账号</button>
+      <!-- Quiet Centered Avatar -->
+      <div class="avatar-header">
+        <button class="avatar-btn" type="button" aria-label="更换头像" onclick="openSheet('avatar-sheet')">
+          <div class="avatar-circle">A</div>
+          <span class="avatar-cam" aria-hidden="true">
+            <i class="ph ph-camera"></i>
+          </span>
+        </button>
+        <span class="avatar-hint">点击更换头像</span>
       </div>
+
+      <!-- Group 1: 基本资料 -->
+      <section class="card-group" aria-label="基本资料">
+        <div class="row" onclick="showToast('编辑昵称')">
+          <span class="row-label">昵称</span>
+          <div class="row-right">
+            <span class="row-val en-num">Adapt</span>
+            <i class="ph ph-caret-right chevron" aria-hidden="true"></i>
+          </div>
+        </div>
+
+        <div class="row" onclick="showToast('编辑真实姓名')">
+          <span class="row-label">真实姓名</span>
+          <div class="row-right">
+            <span class="row-val">孙浩浩</span>
+            <i class="ph ph-caret-right chevron" aria-hidden="true"></i>
+          </div>
+        </div>
+
+        <div class="row" onclick="openSheet('gender-sheet')">
+          <span class="row-label">性别</span>
+          <div class="row-right">
+            <span id="gender-val" class="row-val">男</span>
+            <i class="ph ph-caret-right chevron" aria-hidden="true"></i>
+          </div>
+        </div>
+
+        <div class="row" onclick="openSheet('birthday-sheet')">
+          <span class="row-label">生日</span>
+          <div class="row-right">
+            <span id="birthday-val" class="row-placeholder">去选择</span>
+            <i class="ph ph-caret-right chevron" aria-hidden="true"></i>
+          </div>
+        </div>
+
+        <div class="row bio-row" onclick="showToast('编辑个人简介')">
+          <span class="row-label">个人简介</span>
+          <div class="bio-right">
+            <span class="bio-text">this is my gerenjianjie</span>
+            <i class="ph ph-caret-right chevron" aria-hidden="true"></i>
+          </div>
+        </div>
+      </section>
+
+      <!-- Group 2: 留学与收货 -->
+      <section class="card-group" aria-label="留学与收货">
+        <div class="row" onclick="showToast('选择目的城市')">
+          <span class="row-label">目的城市</span>
+          <div class="row-right">
+            <span class="row-val">英国伦敦</span>
+            <i class="ph ph-caret-right chevron" aria-hidden="true"></i>
+          </div>
+        </div>
+
+        <div class="row" onclick="showToast('选择留学学校')">
+          <span class="row-label">留学学校</span>
+          <div class="row-right">
+            <span class="row-placeholder">去选择</span>
+            <i class="ph ph-caret-right chevron" aria-hidden="true"></i>
+          </div>
+        </div>
+
+        <div class="row" onclick="showToast('管理收货地址')">
+          <span class="row-label">收货地址</span>
+          <div class="row-right">
+            <span class="row-placeholder">去填写</span>
+            <i class="ph ph-caret-right chevron" aria-hidden="true"></i>
+          </div>
+        </div>
+      </section>
+
+      <!-- Group 3: 联系方式 -->
+      <section class="card-group" aria-label="联系方式">
+        <div class="row" onclick="showToast('更换手机号')">
+          <span class="row-label">手机号</span>
+          <div class="row-right">
+            <span class="row-val en-num">132****3297</span>
+            <i class="ph ph-caret-right chevron" aria-hidden="true"></i>
+          </div>
+        </div>
+
+        <div class="row" onclick="showToast('填写微信号')">
+          <span class="row-label">微信号</span>
+          <div class="row-right">
+            <span class="row-placeholder">去填写</span>
+            <i class="ph ph-caret-right chevron" aria-hidden="true"></i>
+          </div>
+        </div>
+
+        <div class="row" onclick="showToast('前往认证邮箱 2385260531@qq.con')">
+          <div class="row-left">
+            <div class="email-title-line">
+              <span class="row-label">邮箱</span>
+              <span class="tag-unverified">未认证</span>
+            </div>
+            <span class="row-sub">2385260531@qq.con</span>
+          </div>
+          <div class="row-right">
+            <span class="row-action-brand">去认证</span>
+            <i class="ph ph-caret-right chevron" aria-hidden="true"></i>
+          </div>
+        </div>
+      </section>
     </div>
 
     <!-- Home Indicator -->
@@ -543,13 +769,37 @@
 </svg>
       </div>
 
-    <!-- Native iOS Action Sheet: Delete Account Confirmation -->
-    <div id="delete-sheet" class="sheet-mask" role="dialog" aria-modal="true" aria-label="注销账号确认" onclick="closeSheet('delete-sheet', event)">
+    <!-- Native iOS Action Sheet: Avatar -->
+    <div id="avatar-sheet" class="sheet-mask" role="dialog" aria-modal="true" onclick="closeSheet('avatar-sheet', event)">
       <div class="action-sheet-group">
-        <div class="action-sheet-header">注销后账号资料与订单记录将永久清空且无法恢复，请谨慎操作</div>
-        <button class="action-sheet-btn destructive" type="button" onclick="closeSheet('delete-sheet'); showToast('已进入账号注销验证流程')">确认注销</button>
+        <div class="action-sheet-header">更换头像</div>
+        <button class="action-sheet-btn" type="button" onclick="closeSheet('avatar-sheet'); showToast('拍照')">拍照</button>
+        <button class="action-sheet-btn" type="button" onclick="closeSheet('avatar-sheet'); showToast('从相册选择')">从相册选择</button>
       </div>
-      <button class="action-sheet-btn cancel" type="button" onclick="closeSheet('delete-sheet')">取消</button>
+      <button class="action-sheet-btn cancel" type="button" onclick="closeSheet('avatar-sheet')">取消</button>
+    </div>
+
+    <!-- Native iOS Action Sheet: Gender -->
+    <div id="gender-sheet" class="sheet-mask" role="dialog" aria-modal="true" onclick="closeSheet('gender-sheet', event)">
+      <div class="action-sheet-group">
+        <div class="action-sheet-header">选择性别</div>
+        <button class="action-sheet-btn" type="button" onclick="setGender('男')">男</button>
+        <button class="action-sheet-btn" type="button" onclick="setGender('女')">女</button>
+        <button class="action-sheet-btn" type="button" onclick="setGender('保密')">保密</button>
+      </div>
+      <button class="action-sheet-btn cancel" type="button" onclick="closeSheet('gender-sheet')">取消</button>
+    </div>
+
+    <!-- Native iOS Picker Sheet: Birthday -->
+    <div id="birthday-sheet" class="sheet-mask" role="dialog" aria-modal="true" onclick="closeSheet('birthday-sheet', event)">
+      <div class="picker-panel">
+        <div class="picker-bar">
+          <button class="picker-cancel" type="button" onclick="closeSheet('birthday-sheet')">取消</button>
+          <span class="picker-title">选择生日</span>
+          <button class="picker-confirm" type="button" onclick="saveBirthday()">确定</button>
+        </div>
+        <input id="birthday-input" class="picker-input" type="date" value="2001-09-15" aria-label="生日" />
+      </div>
     </div>
 
     <!-- Toast -->
@@ -574,6 +824,23 @@
     function closeSheet(id, evt) {
       if (evt && evt.target !== evt.currentTarget) return;
       document.getElementById(id).classList.remove('open');
+    }
+
+    function setGender(val) {
+      document.getElementById('gender-val').textContent = val;
+      closeSheet('gender-sheet');
+      showToast('性别已更新为：' + val);
+    }
+
+    function saveBirthday() {
+      const val = document.getElementById('birthday-input').value;
+      if (val) {
+        const el = document.getElementById('birthday-val');
+        el.textContent = val;
+        el.className = 'row-val en-num';
+        showToast('生日已更新');
+      }
+      closeSheet('birthday-sheet');
     }
   </script>
 </body>

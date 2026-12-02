@@ -3,19 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=375, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Awehome AI · 沉浸流式对话版 v10 (375×812 小程序)</title>
+  <title>Awehome AI · 找房助手 v9 (375×812 小程序)</title>
   <style>
     /* ==========================================================================
-       Awehome AI Finder v10 — Full Mobile AI Conversation Experience
-       - Real streaming AI output (thinking -> chunk stream -> stop button)
-       - Progressive timestamps (刚刚 / HH:mm / 昨天 HH:mm / MM/DD HH:mm)
-       - Message feedback toolbar (点赞 / 点踩 / 复制 / 重新生成)
-       - Rich in-chat AI Apartment Cards (cover, name, address, rating, price)
-       - Rich in-chat AI Advisor Card (avatar, nickname, served count, star rating)
-       - Two-step confirmation modal when starting a new chat with active messages
-       - Updated "我的偏好" Sheet (School search, Weekly price range, Room types,
-         Move-in month, Lease term, Extra notes) + smart Skip <-> Reset
-       - Mobile-native hidden scrollbars on all textareas & scroll containers
+       Awehome AI Finder v8 — Single-Row Nav + Tailored Copy + Smart Reset/Skip
+       1. History Sidebar icon sits directly in the 44px MP nav bar, 8px to the
+          left of the 87x32 WeChat Capsule (exact 32px height alignment),
+          eliminating the extra sub-bar completely.
+       2. Bottom-left tailored 4-char label "我的偏好" with pure visual state
+          cues (7px red dot when unfilled; calm active style when filled).
+       3. Smart Sheet left button: "暂不填写" when unfilled/empty on entry;
+          switches dynamically to "重置" whenever any preference is selected.
        ========================================================================== */
     :root {
       --font-sans: -apple-system, "SF Pro Text", "SF Pro Display", "PingFang SC", "Hiragino Sans GB", sans-serif;
@@ -29,7 +27,6 @@
       --brand: #FF304D; /* Figma Variable: color/text/button_brand */
       --brand-press: #E42B45;
       --brand-soft: #FFF1F3; /* Figma Variable: color/button/backgrond_brand_disabled */
-      --star: #FFA616; /* Figma Variable: 5 Yellow/600 */
       --line: #ECEEF1; /* Figma Variable: color/other/line */
       --card-border: #E9EBF0;
     }
@@ -39,17 +36,6 @@
       margin: 0;
       padding: 0;
       -webkit-tap-highlight-color: transparent;
-    }
-
-    /* Hide scrollbars everywhere to match native iOS mobile feel */
-    * {
-      scrollbar-width: none;
-      -ms-overflow-style: none;
-    }
-    *::-webkit-scrollbar {
-      display: none;
-      width: 0;
-      height: 0;
     }
 
     body {
@@ -78,7 +64,7 @@
       box-shadow: none; /* Flat Figma Artboard: no outer drop shadow */
     }
 
-    /* ==================== Single-Row Top Chrome ==================== */
+    /* ==================== Single-Row Top Chrome (Pixel-Aligned 32px Axis) ==================== */
     .mp-header {
       background: var(--bg);
       flex-shrink: 0;
@@ -107,6 +93,7 @@
       gap: 5px;
     }
 
+    /* 44px Nav Bar: [<] [伦敦 ▾] ... [History Icon] [WeChat Capsule] all locked to 32px */
     .mp-nav-bar {
       height: 44px;
       padding: 0 7px 0 8px;
@@ -140,12 +127,14 @@
       justify-content: center;
       color: var(--ink-1);
       cursor: pointer;
+      transition: background 0.12s ease;
     }
 
     .nav-icon-btn:active {
       background: var(--surface);
     }
 
+    /* Matches 87x32 WeChat Mini Program Capsule border & height */
     .history-capsule-btn {
       width: 32px;
       height: 32px;
@@ -158,6 +147,7 @@
       color: var(--ink-1);
       cursor: pointer;
       flex-shrink: 0;
+      transition: background 0.12s ease;
     }
 
     .history-capsule-btn:active {
@@ -185,6 +175,7 @@
       background: var(--surface);
     }
 
+    /* Authentic 87x32 WeChat Mini Program Capsule */
     .mp-capsule {
       width: 87px;
       height: 32px;
@@ -206,13 +197,17 @@
       background: rgba(20, 21, 24, 0.14);
     }
 
-    /* ==================== Scrollable Main Canvas ==================== */
+    /* ==================== Calm Pure-White Main Canvas ==================== */
     .scroll-content {
       flex: 1;
       min-height: 0;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
+    }
+
+    .scroll-content::-webkit-scrollbar {
+      display: none;
     }
 
     .home-view {
@@ -272,6 +267,10 @@
       cursor: pointer;
     }
 
+    .refresh-btn:active {
+      color: var(--ink-1);
+    }
+
     .prompt-list {
       display: flex;
       flex-direction: column;
@@ -290,19 +289,24 @@
       color: var(--ink-1);
       text-align: left;
       cursor: pointer;
+      transition: background 0.12s ease;
     }
 
     .prompt-pill:active {
       background: var(--surface-press);
     }
 
-    /* Home 5-Card Apartment Rail */
+    /* Structured 5-Card Apartment Rail */
     .apt-rail {
       margin: 0 -16px;
       padding: 2px 16px 6px;
       display: flex;
       gap: 10px;
       overflow-x: auto;
+    }
+
+    .apt-rail::-webkit-scrollbar {
+      display: none;
     }
 
     .apt-card {
@@ -316,6 +320,7 @@
       flex-direction: column;
       box-shadow: 0 2px 8px rgba(20, 21, 24, 0.04);
       cursor: pointer;
+      transition: transform 0.12s ease;
     }
 
     .apt-card:active {
@@ -340,6 +345,7 @@
     .apt-name {
       font-size: 13px;
       font-weight: 600;
+      line-height: 1.35;
       color: var(--ink-1);
       white-space: nowrap;
       overflow: hidden;
@@ -348,6 +354,7 @@
 
     .apt-tag {
       font-size: 11px;
+      line-height: 1.35;
       color: var(--ink-3);
       white-space: nowrap;
       overflow: hidden;
@@ -369,36 +376,20 @@
       margin-left: 1px;
     }
 
-    /* ==================== Live Streaming Chat Stream ==================== */
+    /* ==================== Live Chat Stream ==================== */
     .chat-thread {
       display: none;
       flex-direction: column;
       gap: 16px;
-      padding: 12px 14px 24px;
+      padding: 16px 16px 20px;
     }
 
     .chat-thread.active {
       display: flex;
     }
 
-    /* Progressive Timestamp Divider */
-    .chat-time {
-      text-align: center;
-      font-size: 11px;
-      font-variant-numeric: tabular-nums;
-      color: var(--ink-3);
-      margin: 2px 0 -4px;
-    }
-
-    /* User Bubble */
-    .user-turn {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 4px;
-    }
-
     .user-msg {
+      align-self: flex-end;
       max-width: 82%;
       background: var(--ink-1);
       color: #FFFFFF;
@@ -410,291 +401,26 @@
       word-break: break-word;
     }
 
-    /* AI Turn Container */
-    .ai-turn {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 10px;
-      width: 100%;
-    }
-
-    /* Thinking State */
-    .thinking-row {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 13px;
-      color: var(--ink-3);
-      padding: 4px 2px;
-    }
-
-    .pulse-dots {
-      display: inline-flex;
-      gap: 3px;
-    }
-
-    .pulse-dots span {
-      width: 5px;
-      height: 5px;
-      border-radius: 9999px;
-      background: var(--ink-3);
-      animation: dotPulse 1.2s infinite ease-in-out;
-    }
-
-    .pulse-dots span:nth-child(2) { animation-delay: 0.2s; }
-    .pulse-dots span:nth-child(3) { animation-delay: 0.4s; }
-
-    @keyframes dotPulse {
-      0%, 80%, 100% { opacity: 0.25; transform: scale(0.85); }
-      40% { opacity: 1; transform: scale(1); }
-    }
-
-    /* Streaming AI Text Block */
-    .ai-text {
-      width: 100%;
-      font-size: 14px;
-      line-height: 1.65;
-      color: var(--ink-1);
-      white-space: pre-wrap;
-      word-break: break-word;
-    }
-
-    .stream-cursor {
-      display: inline-block;
-      width: 2px;
-      height: 14px;
-      background: var(--brand);
-      margin-left: 2px;
-      vertical-align: -2px;
-      animation: blink 0.8s step-end infinite;
-    }
-
-    @keyframes blink {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0; }
-    }
-
-    /* Rich In-Chat Apartment Cards */
-    .chat-card-stack {
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      animation: fadeSlideUp 0.28s ease;
-    }
-
-    @keyframes fadeSlideUp {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .chat-apt-card {
-      width: 100%;
-      background: var(--bg);
-      border: 1px solid var(--card-border);
-      border-radius: 12px;
-      padding: 10px;
-      display: flex;
-      gap: 10px;
-      box-shadow: 0 2px 8px rgba(20, 21, 24, 0.03);
-      cursor: pointer;
-      transition: background 0.12s ease;
-    }
-
-    .chat-apt-card:active {
+    .bot-msg {
+      align-self: flex-start;
+      max-width: 92%;
       background: var(--surface);
-    }
-
-    .chat-apt-img {
-      width: 82px;
-      height: 82px;
-      border-radius: 8px;
-      object-fit: cover;
-      flex-shrink: 0;
-      display: block;
-      background: var(--surface);
-    }
-
-    .chat-apt-info {
-      flex: 1;
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 3px;
-    }
-
-    .chat-apt-top {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-
-    .chat-apt-name {
+      color: var(--ink-1);
+      padding: 11px 13px;
+      border-radius: 16px 16px 16px 4px;
       font-size: 14px;
-      font-weight: 600;
-      color: var(--ink-1);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      line-height: 1.6;
     }
 
-    .chat-apt-addr {
-      font-size: 11px;
-      color: var(--ink-3);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .chat-apt-bottom {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .rating-inline {
-      display: inline-flex;
-      align-items: center;
-      gap: 3px;
-      font-size: 12px;
-      font-weight: 600;
-      font-variant-numeric: tabular-nums;
-      color: var(--ink-1);
-    }
-
-    .rating-count {
-      font-size: 11px;
-      font-weight: 400;
-      color: var(--ink-3);
-    }
-
-    .chat-apt-price {
-      font-size: 15px;
-      font-weight: 600;
-      font-variant-numeric: tabular-nums;
-      color: var(--brand);
-    }
-
-    .chat-apt-price span {
-      font-size: 10px;
-      font-weight: 400;
-      color: var(--ink-3);
-      margin-left: 1px;
-    }
-
-    /* Rich In-Chat Advisor Card */
-    .chat-advisor-card {
-      width: 100%;
-      background: var(--surface);
-      border: 1px solid var(--card-border);
-      border-radius: 12px;
-      padding: 12px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      animation: fadeSlideUp 0.3s ease;
-    }
-
-    .advisor-ava {
-      width: 46px;
-      height: 46px;
-      border-radius: 8px;
-      object-fit: cover;
-      flex-shrink: 0;
-      display: block;
-    }
-
-    .advisor-meta {
-      flex: 1;
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-    }
-
-    .advisor-name-row {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .advisor-name {
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--ink-1);
-    }
-
-    .advisor-stars {
-      display: inline-flex;
-      align-items: center;
-      gap: 2px;
-      font-size: 12px;
-      font-weight: 600;
-      font-variant-numeric: tabular-nums;
-      color: var(--ink-1);
-    }
-
-    .advisor-served {
-      font-size: 12px;
-      color: var(--ink-2);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .advisor-cta {
-      height: 30px;
-      padding: 0 12px;
-      border: none;
-      border-radius: 9999px;
-      background: var(--brand);
-      color: #FFFFFF;
-      font-family: var(--font-sans);
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    .advisor-cta:active {
-      background: var(--brand-press);
-    }
-
-    /* Message Feedback Toolbar (Like / Dislike / Copy / Regenerate) */
-    .msg-actions {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      margin-top: -2px;
-    }
-
-    .msg-act-btn {
-      width: 28px;
-      height: 28px;
+    .back-home-link {
+      align-self: flex-start;
       border: none;
       background: transparent;
-      border-radius: 7px;
+      font-family: var(--font-sans);
+      font-size: 12px;
       color: var(--ink-3);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
       cursor: pointer;
-      transition: background 0.12s ease, color 0.12s ease;
-    }
-
-    .msg-act-btn:active {
-      background: var(--surface);
-    }
-
-    .msg-act-btn.liked {
-      color: var(--brand);
-      background: var(--brand-soft);
-    }
-
-    .msg-act-btn.disliked {
-      color: var(--ink-1);
-      background: var(--surface-active);
+      padding: 4px 0;
     }
 
     /* ==================== Bottom Dock ==================== */
@@ -717,6 +443,10 @@
       padding: 3px 2px 1px;
     }
 
+    .action-strip::-webkit-scrollbar {
+      display: none;
+    }
+
     .action-chip {
       position: relative;
       height: 30px;
@@ -734,12 +464,14 @@
       white-space: nowrap;
       cursor: pointer;
       flex-shrink: 0;
+      transition: all 0.15s ease;
     }
 
     .action-chip:active {
       background: var(--surface);
     }
 
+    /* Tailored "我的偏好" Pill: Subtle unread dot when unfilled; blends quietly into default chip style once filled */
     .req-entry .unread-dot {
       position: absolute;
       top: -2px;
@@ -758,7 +490,7 @@
       pointer-events: none;
     }
 
-    /* Full-Width Auto-Growing Multi-Line Composer (Scrollbar Hidden) */
+    /* Full-Width Auto-Growing Multi-Line Composer */
     .composer-box {
       background: var(--surface);
       border: 1px solid transparent;
@@ -811,8 +543,7 @@
       transition: background 0.15s ease, color 0.15s ease;
     }
 
-    .send-btn.ready,
-    .send-btn.streaming {
+    .send-btn.ready {
       background: var(--ink-1);
       color: #FFFFFF;
     }
@@ -840,7 +571,7 @@
       background: var(--ink-1);
     }
 
-    /* ==================== Overlays & Updated "我的偏好" Sheet ==================== */
+    /* ==================== Default-Open Onboarding Sheet (Smart Skip <-> Reset) ==================== */
     .mask {
       position: absolute;
       inset: 0;
@@ -861,14 +592,15 @@
       left: 0;
       right: 0;
       bottom: 0;
-      max-height: 84%;
       background: var(--bg);
       border-top-left-radius: 22px;
       border-top-right-radius: 22px;
+      padding: 18px 18px 28px;
       transform: translateY(100%);
       transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
       display: flex;
       flex-direction: column;
+      gap: 18px;
       z-index: 32;
     }
 
@@ -877,18 +609,16 @@
     }
 
     .sheet-head {
-      padding: 18px 18px 12px;
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
       gap: 12px;
-      flex-shrink: 0;
     }
 
     .sheet-title-wrap {
       display: flex;
       flex-direction: column;
-      gap: 2px;
+      gap: 3px;
     }
 
     .sheet-title {
@@ -916,16 +646,6 @@
       flex-shrink: 0;
     }
 
-    .sheet-scroll {
-      flex: 1;
-      min-height: 0;
-      overflow-y: auto;
-      padding: 0 18px 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
     .f-group {
       display: flex;
       flex-direction: column;
@@ -935,115 +655,9 @@
     .f-label {
       font-size: 13px;
       font-weight: 600;
-      color: var(--ink-1);
-      display: inline-flex;
-      align-items: center;
-      gap: 2px;
-    }
-
-    .req-star {
-      color: var(--brand);
-    }
-
-    /* School Search Box */
-    .search-field {
-      height: 40px;
-      background: var(--surface);
-      border-radius: 10px;
-      padding: 0 12px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      color: var(--ink-3);
-    }
-
-    .search-input {
-      flex: 1;
-      min-width: 0;
-      border: none;
-      outline: none;
-      background: transparent;
-      font-family: var(--font-sans);
-      font-size: 14px;
-      color: var(--ink-1);
-    }
-
-    .search-input::placeholder {
-      color: var(--ink-3);
-    }
-
-    .quick-schools {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-    }
-
-    .school-pill {
-      height: 26px;
-      padding: 0 10px;
-      border-radius: 9999px;
-      border: none;
-      background: var(--surface);
       color: var(--ink-2);
-      font-family: var(--font-sans);
-      font-size: 12px;
-      white-space: nowrap;
-      cursor: pointer;
-      flex-shrink: 0;
     }
 
-    .school-pill.selected {
-      background: var(--brand-soft);
-      color: var(--brand);
-      font-weight: 600;
-    }
-
-    /* Weekly Price Range Inputs */
-    .price-range-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .price-box {
-      flex: 1;
-      height: 40px;
-      background: var(--surface);
-      border-radius: 10px;
-      padding: 0 12px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .price-prefix {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--ink-3);
-    }
-
-    .price-input {
-      flex: 1;
-      min-width: 0;
-      border: none;
-      outline: none;
-      background: transparent;
-      font-family: var(--font-sans);
-      font-variant-numeric: tabular-nums;
-      font-size: 14px;
-      color: var(--ink-1);
-    }
-
-    .price-input::placeholder {
-      color: var(--ink-3);
-    }
-
-    .price-sep {
-      font-size: 13px;
-      color: var(--ink-3);
-    }
-
-    /* Chips */
     .f-chips {
       display: flex;
       flex-wrap: wrap;
@@ -1061,6 +675,7 @@
       font-variant-numeric: tabular-nums;
       font-size: 13px;
       cursor: pointer;
+      transition: all 0.12s ease;
     }
 
     .f-chip.selected {
@@ -1070,55 +685,10 @@
       font-weight: 600;
     }
 
-    /* Month Select Row */
-    .month-select {
-      height: 40px;
-      background: var(--surface);
-      border-radius: 10px;
-      padding: 0 12px;
-      border: none;
-      font-family: var(--font-sans);
-      font-size: 14px;
-      color: var(--ink-1);
-      outline: none;
-      appearance: none;
-      -webkit-appearance: none;
-      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none' stroke='%238E939E' stroke-width='1.6' stroke-linecap='round'><path d='M3 4.5L6 7.5L9 4.5'/></svg>");
-      background-repeat: no-repeat;
-      background-position: right 12px center;
-      cursor: pointer;
-    }
-
-    .month-select.empty {
-      color: var(--ink-3);
-    }
-
-    /* Extra Notes Textarea (Hidden Scrollbar) */
-    .pref-textarea {
-      width: 100%;
-      min-height: 76px;
-      border: none;
-      outline: none;
-      resize: none;
-      background: var(--surface);
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-family: var(--font-sans);
-      font-size: 13px;
-      line-height: 1.55;
-      color: var(--ink-1);
-    }
-
-    .pref-textarea::placeholder {
-      color: var(--ink-3);
-    }
-
     .sheet-foot {
-      padding: 12px 18px 26px;
-      border-top: 1px solid var(--line);
       display: flex;
       gap: 10px;
-      flex-shrink: 0;
+      padding-top: 4px;
     }
 
     .btn-secondary {
@@ -1134,6 +704,10 @@
       cursor: pointer;
     }
 
+    .btn-secondary:active {
+      background: var(--surface);
+    }
+
     .btn-save {
       flex: 2;
       height: 44px;
@@ -1145,6 +719,10 @@
       font-size: 15px;
       font-weight: 600;
       cursor: pointer;
+    }
+
+    .btn-save:active {
+      background: var(--brand-press);
     }
 
     /* ==================== Left Slide-Out History Drawer ==================== */
@@ -1217,88 +795,23 @@
       text-align: left;
       font-family: var(--font-sans);
       font-size: 13px;
+      font-weight: 400;
       color: var(--ink-2);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
       cursor: pointer;
+      transition: background 0.12s ease;
+    }
+
+    .h-row:active {
+      background: var(--surface);
     }
 
     .h-row.current {
       background: var(--surface-active);
       color: var(--ink-1);
       font-weight: 600;
-    }
-
-    /* ==================== Two-Step New Chat Confirmation Modal ==================== */
-    .confirm-modal {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%) scale(0.94);
-      width: 292px;
-      background: var(--bg);
-      border-radius: 18px;
-      padding: 22px 18px 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      text-align: center;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.18s ease, transform 0.18s ease;
-      z-index: 36;
-      box-shadow: 0 20px 48px rgba(20, 21, 24, 0.22);
-    }
-
-    .confirm-modal.open {
-      opacity: 1;
-      pointer-events: auto;
-      transform: translate(-50%, -50%) scale(1);
-    }
-
-    .confirm-title {
-      font-size: 16px;
-      font-weight: 600;
-      color: var(--ink-1);
-    }
-
-    .confirm-desc {
-      font-size: 13px;
-      line-height: 1.5;
-      color: var(--ink-2);
-    }
-
-    .confirm-actions {
-      display: flex;
-      gap: 10px;
-      margin-top: 8px;
-    }
-
-    .confirm-cancel {
-      flex: 1;
-      height: 40px;
-      border-radius: 10px;
-      border: 1px solid var(--line);
-      background: var(--bg);
-      color: var(--ink-2);
-      font-family: var(--font-sans);
-      font-size: 14px;
-      font-weight: 500;
-      cursor: pointer;
-    }
-
-    .confirm-ok {
-      flex: 1;
-      height: 40px;
-      border-radius: 10px;
-      border: none;
-      background: var(--ink-1);
-      color: #FFFFFF;
-      font-family: var(--font-sans);
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
     }
 
     /* Toast */
@@ -1315,7 +828,7 @@
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.18s ease;
-      z-index: 45;
+      z-index: 40;
       max-width: 280px;
       text-align: center;
     }
@@ -1323,11 +836,15 @@
     .toast.show {
       opacity: 1;
     }
+  
+    @media (max-width: 420px) {
+      body { padding: 0 !important; margin: 0 !important; background: #FFFFFF !important; align-items: flex-start !important; justify-content: flex-start !important; }
+    }
   </style>
 </head>
 <body>
-  <main class="ios-device" aria-label="Awehome AI 流式对话版 v10">
-    <!-- Top Chrome -->
+  <main class="ios-device" aria-label="Awehome AI 找房助手 v8">
+    <!-- Single-Row Top Chrome: [<] [伦敦 ▾] ... [History Icon] [WeChat Capsule] -->
     <header class="mp-header">
       <div class="ios-status-bar" data-figma-native-chrome="7088-8806" aria-label="iOS 状态栏" style="padding:0;height:44px;color:#333333;">
         <svg width="375" height="44" viewBox="0 0 375 44" fill="none" xmlns="http://www.w3.org/2000/svg" style="display:block;width:375px;height:44px;flex-shrink:0;" aria-label="iOS 状态栏">
@@ -1359,6 +876,7 @@
         </div>
 
         <div class="nav-right">
+          <!-- History Sidebar Icon in matching 32x32 circular capsule border -->
           <button class="history-capsule-btn" type="button" aria-label="历史对话" onclick="openHistory()">
             <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
               <rect x="2.5" y="3.5" width="15" height="13" rx="2.5"/>
@@ -1366,6 +884,7 @@
             </svg>
           </button>
 
+          <!-- Authentic 87x32 WeChat Mini Program Capsule -->
           <div class="mp-capsule" aria-hidden="true">
             <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor">
               <circle cx="4" cy="9" r="1.4"/>
@@ -1382,7 +901,7 @@
       </nav>
     </header>
 
-    <!-- Scrollable Main Canvas -->
+    <!-- Main Scroll Canvas -->
     <div id="main-scroll" class="scroll-content">
       <div id="home-view" class="home-view">
         <section class="greeting">
@@ -1412,11 +931,10 @@
         </section>
       </div>
 
-      <!-- Streaming Chat Thread -->
       <div id="chat-thread" class="chat-thread" aria-live="polite"></div>
     </div>
 
-    <!-- Bottom Dock -->
+    <!-- Bottom Dock: Tailored "我的偏好" Pill + Advisor + Multi-Line Composer -->
     <footer class="bottom-dock">
       <div class="action-strip" aria-label="快捷功能">
         <button id="req-entry" class="action-chip req-entry" type="button" onclick="openReqSheet()">
@@ -1429,9 +947,9 @@
           <span class="unread-dot" aria-label="未设置"></span>
         </button>
 
-        <button class="action-chip" type="button" onclick="sendChat('推荐伦敦带独立洗烘的学生公寓', 'apartments')">独立洗烘</button>
+        <button class="action-chip" type="button" onclick="askAI('推荐伦敦带独立洗烘的学生公寓')">独立洗烘</button>
 
-        <button class="action-chip" type="button" onclick="sendChat('帮我推荐一位伦敦专属人工顾问', 'advisor')">
+        <button class="action-chip" type="button" onclick="showToast('正在为您转接伦敦人工客服')">
           <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
             <path d="M3 8.5V7a5 5 0 0 1 10 0v1.5"/>
             <rect x="2" y="8" width="2.8" height="4.2" rx="1.2"/>
@@ -1444,7 +962,7 @@
       <form class="composer-box" onsubmit="handleUserSubmit(event)">
         <textarea id="chat-input" class="chat-textarea" rows="1" placeholder="有什么租房问题都可以问我哦" aria-label="输入租房问题" oninput="autoGrow(this)" onkeydown="handleKey(event)"></textarea>
         <button id="send-btn" class="send-btn" type="submit" aria-label="发送">
-          <svg id="send-icon" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <path d="M8 12.5V3.5M4.2 7.2L8 3.5l3.8 3.7"/>
           </svg>
         </button>
@@ -1462,12 +980,12 @@
     <!-- Shared Backdrop Mask (Default Open on First Entry) -->
     <div id="mask" class="mask open" onclick="closeOverlays()"></div>
 
-    <!-- Updated "我的偏好" Sheet (Exact New Fields) -->
+    <!-- Onboarding Preference Sheet: Dynamic "暂不填写" <-> "重置" -->
     <section id="req-sheet" class="req-sheet open" role="dialog" aria-modal="true" aria-label="我的偏好">
       <div class="sheet-head">
         <div class="sheet-title-wrap">
           <span class="sheet-title">我的偏好</span>
-          <span class="sheet-sub">填写后 AI 将基于你的位置与预算精准推荐</span>
+          <span class="sheet-sub">告诉我你的预算与习惯，AI 将优先匹配更合心意的房源</span>
         </div>
         <button class="icon-close" type="button" aria-label="关闭" onclick="closeOverlays()">
           <svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
@@ -1476,85 +994,38 @@
         </button>
       </div>
 
-      <div class="sheet-scroll">
-        <!-- 1. Location / School -->
-        <div class="f-group">
-          <label class="f-label" for="pref-school">您在哪个位置租房？<span class="req-star">*</span></label>
-          <div class="search-field">
-            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
-              <circle cx="7.2" cy="7.2" r="4.8"/>
-              <path d="M11 11l2.8 2.8"/>
-            </svg>
-            <input id="pref-school" class="search-input" type="text" placeholder="搜索学校名称" oninput="syncPrefButtons()" />
-          </div>
-          <div class="quick-schools">
-            <button class="school-pill" type="button" onclick="pickSchool('伦敦大学学院 (UCL)', this)">UCL</button>
-            <button class="school-pill" type="button" onclick="pickSchool('帝国理工学院 (IC)', this)">帝国理工</button>
-            <button class="school-pill" type="button" onclick="pickSchool('伦敦国王学院 (KCL)', this)">KCL</button>
-            <button class="school-pill" type="button" onclick="pickSchool('伦敦政治经济学院 (LSE)', this)">LSE</button>
-          </div>
+      <div class="f-group">
+        <span class="f-label">周预算</span>
+        <div class="f-chips" data-req="budget">
+          <button class="f-chip" type="button" data-val="£150/周以内" onclick="pickDraft('budget', '£150/周以内')">£150/周以内</button>
+          <button class="f-chip" type="button" data-val="£150–200/周" onclick="pickDraft('budget', '£150–200/周')">£150–200/周</button>
+          <button class="f-chip" type="button" data-val="£200–250/周" onclick="pickDraft('budget', '£200–250/周')">£200–250/周</button>
+          <button class="f-chip" type="button" data-val="£250/周以上" onclick="pickDraft('budget', '£250/周以上')">£250/周以上</button>
         </div>
+      </div>
 
-        <!-- 2. Weekly Price Range -->
-        <div class="f-group">
-          <span class="f-label">价格范围（每周）</span>
-          <div class="price-range-row">
-            <div class="price-box">
-              <span class="price-prefix">£</span>
-              <input id="pref-min" class="price-input" type="number" inputmode="numeric" placeholder="最低价" oninput="syncPrefButtons()" />
-            </div>
-            <span class="price-sep">—</span>
-            <div class="price-box">
-              <span class="price-prefix">£</span>
-              <input id="pref-max" class="price-input" type="number" inputmode="numeric" placeholder="最高价" oninput="syncPrefButtons()" />
-            </div>
-          </div>
+      <div class="f-group">
+        <span class="f-label">房型</span>
+        <div class="f-chips" data-req="room">
+          <button class="f-chip" type="button" data-val="Studio" onclick="pickDraft('room', 'Studio')">Studio</button>
+          <button class="f-chip" type="button" data-val="En-suite" onclick="pickDraft('room', 'En-suite')">En-suite</button>
+          <button class="f-chip" type="button" data-val="Non En-suite" onclick="pickDraft('room', 'Non En-suite')">Non En-suite</button>
         </div>
+      </div>
 
-        <!-- 3. Room Type -->
-        <div class="f-group">
-          <span class="f-label">房型</span>
-          <div class="f-chips" data-pref="room">
-            <button class="f-chip" type="button" data-val="Studio" onclick="togglePrefChip('room', 'Studio')">Studio</button>
-            <button class="f-chip" type="button" data-val="En-suite" onclick="togglePrefChip('room', 'En-suite')">En-suite</button>
-            <button class="f-chip" type="button" data-val="1B1B" onclick="togglePrefChip('room', '1B1B')">1B1B</button>
-            <button class="f-chip" type="button" data-val="2B2B" onclick="togglePrefChip('room', '2B2B')">2B2B</button>
-          </div>
-        </div>
-
-        <!-- 4. Move-in Month -->
-        <div class="f-group">
-          <label class="f-label" for="pref-month">入住月份</label>
-          <select id="pref-month" class="month-select empty" onchange="handleMonthChange(this)">
-            <option value="">选择月份</option>
-            <option value="2026年8月">2026年8月</option>
-            <option value="2026年9月">2026年9月</option>
-            <option value="2026年10月">2026年10月</option>
-            <option value="2027年1月">2027年1月</option>
-          </select>
-        </div>
-
-        <!-- 5. Lease Term -->
-        <div class="f-group">
-          <span class="f-label">租期</span>
-          <div class="f-chips" data-pref="lease">
-            <button class="f-chip" type="button" data-val="50 周+" onclick="togglePrefChip('lease', '50 周+')">50 周+</button>
-            <button class="f-chip" type="button" data-val="39–49 周" onclick="togglePrefChip('lease', '39–49 周')">39–49 周</button>
-            <button class="f-chip" type="button" data-val="27–38 周" onclick="togglePrefChip('lease', '27–38 周')">27–38 周</button>
-            <button class="f-chip" type="button" data-val="13–26 周" onclick="togglePrefChip('lease', '13–26 周')">13–26 周</button>
-          </div>
-        </div>
-
-        <!-- 6. Extra Notes -->
-        <div class="f-group">
-          <label class="f-label" for="pref-notes">补充找房偏好</label>
-          <textarea id="pref-notes" class="pref-textarea" placeholder="例如：步行 15 分钟到校、独立卫浴、可接受室友、靠近地铁站……" oninput="syncPrefButtons()"></textarea>
+      <div class="f-group">
+        <span class="f-label">租期</span>
+        <div class="f-chips" data-req="lease">
+          <button class="f-chip" type="button" data-val="50 周以上" onclick="pickDraft('lease', '50 周以上')">50 周以上</button>
+          <button class="f-chip" type="button" data-val="39–49 周" onclick="pickDraft('lease', '39–49 周')">39–49 周</button>
+          <button class="f-chip" type="button" data-val="27–38 周" onclick="pickDraft('lease', '27–38 周')">27–38 周</button>
+          <button class="f-chip" type="button" data-val="13–26 周" onclick="pickDraft('lease', '13–26 周')">13–26 周</button>
         </div>
       </div>
 
       <div class="sheet-foot">
         <button id="sheet-left-btn" class="btn-secondary" type="button" onclick="handleLeftAction()">暂不填写</button>
-        <button class="btn-save" type="button" onclick="confirmPref()">确定</button>
+        <button class="btn-save" type="button" onclick="confirmReq()">确定</button>
       </div>
     </section>
 
@@ -1569,20 +1040,10 @@
         </button>
       </div>
 
-      <button class="new-btn" type="button" onclick="requestNewChat()">+ 新建对话</button>
+      <button class="new-btn" type="button" onclick="startNewChat()">+ 新建对话</button>
 
       <div id="h-list" class="h-list"></div>
     </aside>
-
-    <!-- Two-Step New Chat Confirmation Modal -->
-    <section id="confirm-modal" class="confirm-modal" role="alertdialog" aria-modal="true" aria-label="确认开启新对话">
-      <h2 class="confirm-title">开启新的找房对话？</h2>
-      <p class="confirm-desc">当前对话内容会自动保存至历史记录，随时可以回来继续查看。</p>
-      <div class="confirm-actions">
-        <button class="confirm-cancel" type="button" onclick="closeConfirmModal()">继续当前</button>
-        <button class="confirm-ok" type="button" onclick="executeNewChat()">开启新对话</button>
-      </div>
-    </section>
 
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
   </main>
@@ -1593,7 +1054,7 @@
         '伦敦哪些房子离我学校比较近？',
         '推荐一下伦敦热门学生公寓',
         '伦敦有哪些性价比高的房子？',
-        '帮我推荐一位伦敦专属顾问'
+        '集好家全球租有什么优惠？'
       ],
       [
         '步行到 UCL 15 分钟以内的公寓有哪些？',
@@ -1624,79 +1085,25 @@
       `);
     }
 
-    const ADVISOR_AVATAR = "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 92 92'><defs><linearGradient id='g1' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='#FBEAE7'/><stop offset='100%' stop-color='#F5D8D3'/></linearGradient></defs><rect width='92' height='92' fill='url(#g1)'/><path d='M24 92c2-18 11-26 22-26s20 8 22 26' fill='#3A3E4A'/><path d='M39 66l7 10 7-10' fill='#FFFFFF'/><path d='M26 42c0-15 8-24 20-24s20 9 20 24c0 9-3 18-7 22H33c-4-4-7-13-7-22z' fill='#232228'/><ellipse cx='46' cy='46' rx='13.5' ry='15.5' fill='#F9DBC8'/><path d='M33 41c4-7 16-10 26-2-2-10-9-14-14-14-8 0-12 6-12 16z' fill='#232228'/><circle cx='41' cy='46' r='1.5' fill='#2B2625'/><circle cx='51' cy='46' r='1.5' fill='#2B2625'/><path d='M43 52.5c1.8 1.6 4.2 1.6 6 0' fill='none' stroke='#C9786E' stroke-width='1.6' stroke-linecap='round'/></svg>`);
-
     const APARTMENTS = [
-      {
-        name: 'Willen House',
-        tag: 'Zone 1 · 高性价比',
-        addr: '39-47 Bath St, London EC1V 9ES',
-        rating: '4.8',
-        reviews: 142,
-        price: '£199',
-        cover: makeCover('#EDF1F5', '#DED5CC', '#C9BFB4', '#F8E3C6')
-      },
-      {
-        name: 'Chapter Aldgate',
-        tag: '近金融城 · 设施全',
-        addr: '1-2 Education Sq, London E1 1FA',
-        rating: '4.9',
-        reviews: 218,
-        price: '£270',
-        cover: makeCover('#ECEFF4', '#D1D7E0', '#BCC4D1', '#FAE4C8')
-      },
-      {
-        name: 'Canto Court',
-        tag: '独立洗烘 · Old St',
-        addr: '8-10 Old Street, London EC1V 9HL',
-        rating: '4.7',
-        reviews: 96,
-        price: '£429',
-        cover: makeCover('#F0EEF3', '#DAD3CD', '#C4BCB6', '#F8E3C6')
-      },
-      {
-        name: 'New Orient House',
-        tag: '学生公寓 · 可拼室友',
-        addr: '404 Commercial Rd, London E1 0LB',
-        rating: '4.8',
-        reviews: 164,
-        price: '£235',
-        cover: makeCover('#ECF2F3', '#DFD5CA', '#C8BEB2', '#F8E4C7')
-      },
-      {
-        name: 'iQ Bloomsbury',
-        tag: '步行 5 分钟至 UCL',
-        addr: '200 Euston Rd, London NW1 2DA',
-        rating: '4.9',
-        reviews: 305,
-        price: '£345',
-        cover: makeCover('#EDF1F6', '#D7CEC5', '#C2B9B0', '#F9E3C6')
-      }
+      { name: 'Willen House', tag: 'Zone 1 · 高性价比', price: '£199', cover: makeCover('#EDF1F5', '#DED5CC', '#C9BFB4', '#F8E3C6') },
+      { name: 'Chapter Aldgate', tag: '近金融城 · 设施全', price: '£270', cover: makeCover('#ECEFF4', '#D1D7E0', '#BCC4D1', '#FAE4C8') },
+      { name: 'Canto Court', tag: '独立洗烘 · Old St', price: '£429', cover: makeCover('#F0EEF3', '#DAD3CD', '#C4BCB6', '#F8E3C6') },
+      { name: 'New Orient House', tag: '学生公寓 · 可拼室友', price: '£235', cover: makeCover('#ECF2F3', '#DFD5CA', '#C8BEB2', '#F8E4C7') },
+      { name: 'iQ Bloomsbury', tag: '步行 5 分钟至 UCL', price: '£345', cover: makeCover('#EDF1F6', '#D7CEC5', '#C2B9B0', '#F9E3C6') }
     ];
 
     const historyData = [
-      { id: 'cur', group: '今天', title: '伦敦找房咨询', timeLabel: '刚刚', messages: [] },
-      { id: 'h1', group: '今天', title: '伦敦哪些房子离我学校比较近？', timeLabel: '14:20', messages: [
-        { role: 'user', text: '伦敦哪些房子离我学校比较近？' },
-        { role: 'ai', text: '如果你在 UCL 或 Bloomsbury 周边上课，优先推荐步行可达且口碑极高的两套公寓，支持直接查看房型和评分：', cards: 'apartments' }
-      ]},
-      { id: 'h2', group: '昨天', title: '对比 Willen House 和 Chapter Aldgate', timeLabel: '昨天 19:05', messages: [
-        { role: 'user', text: '对比 Willen House 和 Chapter Aldgate' },
-        { role: 'ai', text: 'Willen House 胜在 £199/周起的高性价比与一区地段；Chapter Aldgate 公共设施与安保更完善。需要我帮你安排伦敦专属顾问做一对一锁房吗？', cards: 'both' }
-      ]},
-      { id: 'h3', group: '近 7 天', title: '伦敦带独立洗烘的公寓推荐', timeLabel: '11/26 18:45', messages: [
-        { role: 'user', text: '伦敦带独立洗烘的公寓推荐' },
-        { role: 'ai', text: '伦敦带独立洗烘的房源较为紧俏，Canto Court 是热门之选，建议提前锁定早鸟房态：', cards: 'apartments' }
-      ]}
+      { id: 'cur', group: '今天', title: '伦敦找房咨询', isHome: true },
+      { id: 'h1', group: '今天', title: '伦敦哪些房子离我学校比较近？', isHome: false },
+      { id: 'h2', group: '今天', title: '对比 Willen House 和 Chapter Aldgate', isHome: false },
+      { id: 'h3', group: '近 7 天', title: '伦敦 £250/周以内带独立洗烘的公寓', isHome: false },
+      { id: 'h4', group: '近 7 天', title: '集好家全球租有什么优惠？', isHome: false }
     ];
     let activeChatId = 'cur';
 
-    const savedPref = { school: '', min: '', max: '', room: '', month: '', lease: '', notes: '' };
-    const draftPref = { school: '', min: '', max: '', room: '', month: '', lease: '', notes: '' };
-
-    let isStreaming = false;
-    let streamTimer = null;
-    let activeStreamFinish = null;
+    const savedReq = { budget: '', room: '', lease: '' };
+    const draftReq = { budget: '', room: '', lease: '' };
     let toastTimer = null;
 
     function showToast(msg) {
@@ -1707,10 +1114,6 @@
       toastTimer = setTimeout(() => el.classList.remove('show'), 1800);
     }
 
-    function getCurrentChat() {
-      return historyData.find(x => x.id === activeChatId);
-    }
-
     function renderPrompts() {
       const box = document.getElementById('prompt-list');
       box.innerHTML = '';
@@ -1719,7 +1122,7 @@
         btn.type = 'button';
         btn.className = 'prompt-pill';
         btn.textContent = q;
-        btn.onclick = () => sendChat(q, q.includes('顾问') ? 'advisor' : 'both');
+        btn.onclick = () => askAI(q);
         box.appendChild(btn);
       });
     }
@@ -1729,13 +1132,13 @@
       renderPrompts();
     }
 
-    function renderHomeApartments() {
+    function renderApartments() {
       const rail = document.getElementById('apt-rail');
       rail.innerHTML = '';
       APARTMENTS.forEach(a => {
         const card = document.createElement('article');
         card.className = 'apt-card';
-        card.onclick = () => sendChat(`介绍一下 ${a.name}（${a.price}/周起）`, 'both');
+        card.onclick = () => askAI(`介绍一下 ${a.name}（${a.price}/周起）`);
         card.innerHTML = `
           <img class="apt-thumb" src="${a.cover}" alt="${a.name}" />
           <div class="apt-body">
@@ -1764,404 +1167,58 @@
         btn.type = 'button';
         btn.className = 'h-row' + (item.id === activeChatId ? ' current' : '');
         btn.textContent = item.title;
-        btn.onclick = () => switchChat(item.id);
+        btn.onclick = () => selectHistory(item);
         container.appendChild(btn);
       });
     }
 
-    /* Build Rich In-Chat Apartment Cards */
-    function buildApartmentCardsHTML() {
-      const picks = [APARTMENTS[0], APARTMENTS[1], APARTMENTS[4]];
-      return `<div class="chat-card-stack">` + picks.map(a => `
-        <article class="chat-apt-card" onclick="showToast('进入 ${a.name} 房源详情')">
-          <img class="chat-apt-img" src="${a.cover}" alt="${a.name}" />
-          <div class="chat-apt-info">
-            <div class="chat-apt-top">
-              <span class="chat-apt-name">${a.name}</span>
-              <span class="chat-apt-addr">${a.addr}</span>
-            </div>
-            <div class="chat-apt-bottom">
-              <span class="rating-inline">
-                <svg width="12" height="12" viewBox="0 0 16 16" fill="#FFA616"><path d="M8 1.5l2 4.1 4.5.7-3.2 3.2.8 4.5L8 11.8 3.9 14l.8-4.5-3.2-3.2 4.5-.7L8 1.5z"/></svg>
-                ${a.rating}<span class="rating-count">(${a.reviews})</span>
-              </span>
-              <span class="chat-apt-price">${a.price}<span>/周起</span></span>
-            </div>
-          </div>
-        </article>
-      `).join('') + `</div>`;
-    }
-
-    /* Build Rich In-Chat Advisor Card */
-    function buildAdvisorCardHTML() {
-      return `
-        <div class="chat-advisor-card">
-          <img class="advisor-ava" src="${ADVISOR_AVATAR}" alt="Russell 顾问" />
-          <div class="advisor-meta">
-            <div class="advisor-name-row">
-              <span class="advisor-name">Russell · 伦敦顾问</span>
-              <span class="advisor-stars">
-                <svg width="12" height="12" viewBox="0 0 16 16" fill="#FFA616"><path d="M8 1.5l2 4.1 4.5.7-3.2 3.2.8 4.5L8 11.8 3.9 14l.8-4.5-3.2-3.2 4.5-.7L8 1.5z"/></svg>
-                4.9
-              </span>
-            </div>
-            <span class="advisor-served">已服务 1,280+ 位留学生</span>
-          </div>
-          <button class="advisor-cta" type="button" onclick="showToast('正在为您连接顾问 Russell')">联系顾问</button>
-        </div>
-      `;
-    }
-
-    /* Build Feedback Actions Bar (Like / Dislike / Copy / Regenerate) */
-    function buildFeedbackBar(textToCopy, cardMode) {
-      const bar = document.createElement('div');
-      bar.className = 'msg-actions';
-
-      const likeBtn = document.createElement('button');
-      likeBtn.type = 'button';
-      likeBtn.className = 'msg-act-btn';
-      likeBtn.setAttribute('aria-label', '点赞');
-      likeBtn.innerHTML = `<svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5V16H3.5a1 1 0 0 1-1-1v-4.5a1 1 0 0 1 1-1H6Zm0 0 2.6-5.2a1.4 1.4 0 0 1 2.6.6v3.1h4.1a1.6 1.6 0 0 1 1.6 1.9l-.9 4.5a1.8 1.8 0 0 1-1.7 1.6H6"/></svg>`;
-
-      const dislikeBtn = document.createElement('button');
-      dislikeBtn.type = 'button';
-      dislikeBtn.className = 'msg-act-btn';
-      dislikeBtn.setAttribute('aria-label', '点踩');
-      dislikeBtn.innerHTML = `<svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 10.5V4h2.5a1 1 0 0 1 1 1v4.5a1 1 0 0 1-1 1H14Zm0 0-2.6 5.2a1.4 1.4 0 0 1-2.6-.6V12H4.7a1.6 1.6 0 0 1-1.6-1.9l.9-4.5A1.8 1.8 0 0 1 5.7 4H14"/></svg>`;
-
-      likeBtn.onclick = () => {
-        const active = likeBtn.classList.toggle('liked');
-        dislikeBtn.classList.remove('disliked');
-        if (active) showToast('感谢认可，已记住你的偏好');
-      };
-
-      dislikeBtn.onclick = () => {
-        const active = dislikeBtn.classList.toggle('disliked');
-        likeBtn.classList.remove('liked');
-        if (active) showToast('已收到反馈，将为你优化推荐');
-      };
-
-      const copyBtn = document.createElement('button');
-      copyBtn.type = 'button';
-      copyBtn.className = 'msg-act-btn';
-      copyBtn.setAttribute('aria-label', '复制');
-      copyBtn.innerHTML = `<svg width="14" height="14" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="9" height="9" rx="1.8"/><path d="M12 6V4.5A1.5 1.5 0 0 0 10.5 3h-6A1.5 1.5 0 0 0 3 4.5v6A1.5 1.5 0 0 0 4.5 12H6"/></svg>`;
-      copyBtn.onclick = () => {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(textToCopy).catch(() => {});
-        }
-        showToast('已复制回复内容');
-      };
-
-      const regenBtn = document.createElement('button');
-      regenBtn.type = 'button';
-      regenBtn.className = 'msg-act-btn';
-      regenBtn.setAttribute('aria-label', '重新生成');
-      regenBtn.innerHTML = `<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 8a5.5 5.5 0 1 1-1.4-3.7"/><path d="M13.5 2.8v2.7h-2.7"/></svg>`;
-      regenBtn.onclick = () => {
-        if (isStreaming) return;
-        const turnEl = bar.closest('.ai-turn');
-        if (turnEl) {
-          turnEl.remove();
-          streamAIReply(textToCopy, cardMode);
-        }
-      };
-
-      bar.append(likeBtn, dislikeBtn, copyBtn, regenBtn);
-      return bar;
-    }
-
-    function setComposerStreaming(active) {
-      isStreaming = active;
-      const btn = document.getElementById('send-btn');
-      const icon = document.getElementById('send-icon');
-      btn.classList.toggle('streaming', active);
-      if (active) {
-        btn.setAttribute('aria-label', '停止生成');
-        icon.innerHTML = `<rect x="4" y="4" width="8" height="8" rx="1.5" fill="currentColor" stroke="none"/>`;
-      } else {
-        btn.setAttribute('aria-label', '发送');
-        icon.innerHTML = `<path d="M8 12.5V3.5M4.2 7.2L8 3.5l3.8 3.7"/>`;
-        const ta = document.getElementById('chat-input');
-        btn.classList.toggle('ready', ta.value.trim().length > 0);
-      }
-    }
-
-    function stopStreaming() {
-      if (streamTimer) {
-        clearInterval(streamTimer);
-        clearTimeout(streamTimer);
-        streamTimer = null;
-      }
-      if (activeStreamFinish) {
-        const fn = activeStreamFinish;
-        activeStreamFinish = null;
-        fn(true);
-      }
-      setComposerStreaming(false);
-    }
-
-    /* Stream AI Reply with Thinking -> Character Stream -> Rich Cards -> Feedback Bar */
-    function streamAIReply(fullText, cardMode) {
-      const thread = document.getElementById('chat-thread');
-      const scroller = document.getElementById('main-scroll');
-      const turn = document.createElement('div');
-      turn.className = 'ai-turn';
-
-      const thinking = document.createElement('div');
-      thinking.className = 'thinking-row';
-      thinking.innerHTML = `<span>正在为您匹配伦敦房源</span><span class="pulse-dots"><span></span><span></span><span></span></span>`;
-      turn.appendChild(thinking);
-      thread.appendChild(turn);
-      scroller.scrollTop = scroller.scrollHeight;
-
-      setComposerStreaming(true);
-
-      streamTimer = setTimeout(() => {
-        thinking.remove();
-        const textEl = document.createElement('div');
-        textEl.className = 'ai-text';
-        const spanText = document.createElement('span');
-        const cursor = document.createElement('span');
-        cursor.className = 'stream-cursor';
-        textEl.append(spanText, cursor);
-        turn.appendChild(textEl);
-
-        let idx = 0;
-        const finish = (stopped) => {
-          cursor.remove();
-          if (stopped && idx < fullText.length) {
-            spanText.textContent += '…';
-          }
-          if (!stopped) {
-            if (cardMode === 'apartments' || cardMode === 'both') {
-              const wrap = document.createElement('div');
-              wrap.style.width = '100%';
-              wrap.innerHTML = buildApartmentCardsHTML();
-              turn.appendChild(wrap);
-            }
-            if (cardMode === 'advisor' || cardMode === 'both') {
-              const adv = document.createElement('div');
-              adv.style.width = '100%';
-              adv.innerHTML = buildAdvisorCardHTML();
-              turn.appendChild(adv);
-            }
-          }
-          turn.appendChild(buildFeedbackBar(spanText.textContent, cardMode));
-          scroller.scrollTop = scroller.scrollHeight;
-          setComposerStreaming(false);
-        };
-        activeStreamFinish = finish;
-
-        streamTimer = setInterval(() => {
-          idx += 2;
-          spanText.textContent = fullText.slice(0, idx);
-          scroller.scrollTop = scroller.scrollHeight;
-          if (idx >= fullText.length) {
-            clearInterval(streamTimer);
-            streamTimer = null;
-            activeStreamFinish = null;
-            finish(false);
-          }
-        }, 28);
-      }, 480);
-    }
-
-    function sendChat(question, cardMode = 'both') {
-      if (isStreaming) stopStreaming();
-
-      const chat = getCurrentChat();
-      const thread = document.getElementById('chat-thread');
-      const isFirstMessage = chat.messages.length === 0;
-
-      document.getElementById('home-view').style.display = 'none';
-      thread.classList.add('active');
-
-      if (isFirstMessage) {
-        chat.title = question;
-        chat.timeLabel = '刚刚';
-        renderHistory();
-        const ts = document.createElement('div');
-        ts.className = 'chat-time';
-        ts.textContent = '刚刚';
-        thread.appendChild(ts);
-      }
-
-      const uTurn = document.createElement('div');
-      uTurn.className = 'user-turn';
-      uTurn.innerHTML = `<div class="user-msg"></div>`;
-      uTurn.querySelector('.user-msg').textContent = question;
-      thread.appendChild(uTurn);
-
-      const replyText = cardMode === 'advisor'
-        ? `已为你匹配伦敦资深租房顾问 Russell，熟悉 UCL、IC、KCL 周边学生公寓与早鸟返现政策，可直接一对一沟通锁房：`
-        : `结合你的需求，我为你筛选了伦敦口碑与通勤表现最突出的 3 套直连学生公寓（点击卡片可查看详情），下方也为你配好了专属顾问随时协助订房：`;
-
-      chat.messages.push({ role: 'user', text: question });
-      chat.messages.push({ role: 'ai', text: replyText, cards: cardMode });
-
-      streamAIReply(replyText, cardMode);
-    }
-
-    function switchChat(id) {
-      if (isStreaming) stopStreaming();
-      activeChatId = id;
+    function selectHistory(item) {
+      activeChatId = item.id;
       renderHistory();
       closeOverlays();
-
-      const chat = getCurrentChat();
-      const thread = document.getElementById('chat-thread');
-      thread.innerHTML = '';
-
-      if (chat.messages.length === 0) {
-        document.getElementById('home-view').style.display = 'flex';
-        thread.classList.remove('active');
-        document.getElementById('main-scroll').scrollTop = 0;
-        return;
+      document.getElementById('chat-thread').innerHTML = '';
+      if (item.isHome) {
+        returnHome();
+      } else {
+        askAI(item.title, false);
       }
-
-      document.getElementById('home-view').style.display = 'none';
-      thread.classList.add('active');
-
-      const ts = document.createElement('div');
-      ts.className = 'chat-time';
-      ts.textContent = chat.timeLabel || '刚刚';
-      thread.appendChild(ts);
-
-      chat.messages.forEach(m => {
-        if (m.role === 'user') {
-          const u = document.createElement('div');
-          u.className = 'user-turn';
-          u.innerHTML = `<div class="user-msg"></div>`;
-          u.querySelector('.user-msg').textContent = m.text;
-          thread.appendChild(u);
-        } else {
-          const turn = document.createElement('div');
-          turn.className = 'ai-turn';
-          const txt = document.createElement('div');
-          txt.className = 'ai-text';
-          txt.textContent = m.text;
-          turn.appendChild(txt);
-          if (m.cards === 'apartments' || m.cards === 'both') {
-            const w = document.createElement('div');
-            w.style.width = '100%';
-            w.innerHTML = buildApartmentCardsHTML();
-            turn.appendChild(w);
-          }
-          if (m.cards === 'advisor' || m.cards === 'both') {
-            const a = document.createElement('div');
-            a.style.width = '100%';
-            a.innerHTML = buildAdvisorCardHTML();
-            turn.appendChild(a);
-          }
-          turn.appendChild(buildFeedbackBar(m.text, m.cards || 'both'));
-          thread.appendChild(turn);
-        }
-      });
-
-      document.getElementById('main-scroll').scrollTop = document.getElementById('main-scroll').scrollHeight;
     }
 
-    /* Two-step Confirmation when Current Chat Has Messages */
-    function requestNewChat() {
-      const chat = getCurrentChat();
-      if (chat.messages.length === 0) {
-        closeOverlays();
-        showToast('当前已是全新对话');
-        return;
-      }
-      document.getElementById('history-drawer').classList.remove('open');
-      document.getElementById('mask').classList.add('open');
-      document.getElementById('confirm-modal').classList.add('open');
+    function hasDraftSelection() {
+      return Boolean(draftReq.budget || draftReq.room || draftReq.lease);
     }
 
-    function closeConfirmModal() {
-      document.getElementById('confirm-modal').classList.remove('open');
-      document.getElementById('mask').classList.remove('open');
+    function hasSavedSelection() {
+      return Boolean(savedReq.budget || savedReq.room || savedReq.lease);
     }
 
-    function executeNewChat() {
-      closeConfirmModal();
-      const id = 'chat_' + Date.now();
-      historyData.unshift({ id, group: '今天', title: '伦敦找房咨询', timeLabel: '刚刚', messages: [] });
-      switchChat(id);
-    }
-
-    /* ==================== Updated "我的偏好" Sheet Logic ==================== */
-    function hasAnyDraftPref() {
-      return Boolean(
-        document.getElementById('pref-school').value.trim() ||
-        document.getElementById('pref-min').value.trim() ||
-        document.getElementById('pref-max').value.trim() ||
-        draftPref.room ||
-        document.getElementById('pref-month').value ||
-        draftPref.lease ||
-        document.getElementById('pref-notes').value.trim()
-      );
-    }
-
-    function hasAnySavedPref() {
-      return Boolean(savedPref.school || savedPref.min || savedPref.max || savedPref.room || savedPref.month || savedPref.lease || savedPref.notes);
-    }
-
-    function syncPrefButtons() {
-      document.getElementById('sheet-left-btn').textContent = hasAnyDraftPref() ? '重置' : '暂不填写';
-    }
-
-    function syncPrefUI() {
-      document.getElementById('pref-school').value = draftPref.school;
-      document.getElementById('pref-min').value = draftPref.min;
-      document.getElementById('pref-max').value = draftPref.max;
-      const mSel = document.getElementById('pref-month');
-      mSel.value = draftPref.month;
-      mSel.classList.toggle('empty', !draftPref.month);
-      document.getElementById('pref-notes').value = draftPref.notes;
-
-      ['room', 'lease'].forEach(g => {
-        document.querySelectorAll(`[data-pref="${g}"] .f-chip`).forEach(btn => {
-          btn.classList.toggle('selected', btn.dataset.val === draftPref[g]);
+    function syncDraftUI() {
+      ['budget', 'room', 'lease'].forEach(group => {
+        document.querySelectorAll(`[data-req="${group}"] .f-chip`).forEach(btn => {
+          btn.classList.toggle('selected', btn.dataset.val === draftReq[group]);
         });
       });
-      document.querySelectorAll('.school-pill').forEach(p => {
-        p.classList.toggle('selected', draftPref.school.includes(p.textContent));
-      });
-      syncPrefButtons();
+      /* Smart Left Button: "重置" if anything is selected or previously saved; "暂不填写" otherwise */
+      const leftBtn = document.getElementById('sheet-left-btn');
+      leftBtn.textContent = hasDraftSelection() ? '重置' : '暂不填写';
     }
 
-    function pickSchool(name, btn) {
-      document.getElementById('pref-school').value = name;
-      draftPref.school = name;
-      document.querySelectorAll('.school-pill').forEach(p => p.classList.remove('selected'));
-      btn.classList.add('selected');
-      syncPrefButtons();
-    }
-
-    function togglePrefChip(group, val) {
-      draftPref[group] = (draftPref[group] === val) ? '' : val;
-      document.querySelectorAll(`[data-pref="${group}"] .f-chip`).forEach(btn => {
-        btn.classList.toggle('selected', btn.dataset.val === draftPref[group]);
-      });
-      syncPrefButtons();
-    }
-
-    function handleMonthChange(sel) {
-      draftPref.month = sel.value;
-      sel.classList.toggle('empty', !sel.value);
-      syncPrefButtons();
+    function syncReqEntryVisual() {
+      document.getElementById('req-entry').classList.toggle('filled', hasSavedSelection());
     }
 
     function openReqSheet() {
-      Object.assign(draftPref, savedPref);
-      syncPrefUI();
+      draftReq.budget = savedReq.budget;
+      draftReq.room = savedReq.room;
+      draftReq.lease = savedReq.lease;
+      syncDraftUI();
       document.getElementById('history-drawer').classList.remove('open');
-      document.getElementById('confirm-modal').classList.remove('open');
       document.getElementById('mask').classList.add('open');
       document.getElementById('req-sheet').classList.add('open');
     }
 
     function openHistory() {
       document.getElementById('req-sheet').classList.remove('open');
-      document.getElementById('confirm-modal').classList.remove('open');
       document.getElementById('mask').classList.add('open');
       document.getElementById('history-drawer').classList.add('open');
     }
@@ -2170,55 +1227,44 @@
       document.getElementById('mask').classList.remove('open');
       document.getElementById('req-sheet').classList.remove('open');
       document.getElementById('history-drawer').classList.remove('open');
-      document.getElementById('confirm-modal').classList.remove('open');
+    }
+
+    function pickDraft(group, val) {
+      draftReq[group] = (draftReq[group] === val) ? '' : val;
+      syncDraftUI();
     }
 
     function handleLeftAction() {
-      if (hasAnyDraftPref()) {
-        Object.assign(draftPref, { school: '', min: '', max: '', room: '', month: '', lease: '', notes: '' });
-        syncPrefUI();
+      if (hasDraftSelection()) {
+        draftReq.budget = '';
+        draftReq.room = '';
+        draftReq.lease = '';
+        syncDraftUI();
       } else {
         closeOverlays();
       }
     }
 
-    function confirmPref() {
-      draftPref.school = document.getElementById('pref-school').value.trim();
-      draftPref.min = document.getElementById('pref-min').value.trim();
-      draftPref.max = document.getElementById('pref-max').value.trim();
-      draftPref.month = document.getElementById('pref-month').value;
-      draftPref.notes = document.getElementById('pref-notes').value.trim();
-
-      const hasAny = hasAnyDraftPref();
-      if (hasAny && !draftPref.school) {
-        showToast('请先填写您要租房的学校或位置');
-        return;
-      }
-
-      const wasFilled = hasAnySavedPref();
-      Object.assign(savedPref, draftPref);
-      document.getElementById('req-entry').classList.toggle('filled', hasAnySavedPref());
+    function confirmReq() {
+      const wasFilled = hasSavedSelection();
+      savedReq.budget = draftReq.budget;
+      savedReq.room = draftReq.room;
+      savedReq.lease = draftReq.lease;
+      syncReqEntryVisual();
       closeOverlays();
 
-      if (hasAnySavedPref()) {
-        const parts = [savedPref.school];
-        if (savedPref.min || savedPref.max) parts.push(`£${savedPref.min || '0'}–${savedPref.max || '不限'}/周`);
-        if (savedPref.room) parts.push(savedPref.room);
-        if (savedPref.month) parts.push(`${savedPref.month}入住`);
-        if (savedPref.lease) parts.push(savedPref.lease);
-        sendChat(`帮我找房：${parts.join('，')}`, 'both');
+      const parts = [savedReq.budget, savedReq.room, savedReq.lease].filter(Boolean);
+      if (parts.length > 0) {
+        askAI(`帮我找伦敦 ${parts.join('、')} 的房子`);
       } else if (wasFilled) {
         showToast('已清空我的偏好');
       }
     }
 
-    /* Composer Input */
     function autoGrow(el) {
       el.style.height = 'auto';
       el.style.height = Math.min(el.scrollHeight, 92) + 'px';
-      if (!isStreaming) {
-        document.getElementById('send-btn').classList.toggle('ready', el.value.trim().length > 0);
-      }
+      document.getElementById('send-btn').classList.toggle('ready', el.value.trim().length > 0);
     }
 
     function handleKey(evt) {
@@ -2228,24 +1274,76 @@
       }
     }
 
+    function askAI(q, updateCurrentTitle = true) {
+      document.getElementById('home-view').style.display = 'none';
+      const thread = document.getElementById('chat-thread');
+      thread.classList.add('active');
+
+      if (updateCurrentTitle) {
+        const cur = historyData.find(x => x.id === activeChatId);
+        if (cur && cur.isHome) {
+          cur.title = q;
+          cur.isHome = false;
+          renderHistory();
+        }
+      }
+
+      const u = document.createElement('div');
+      u.className = 'user-msg';
+      u.textContent = q;
+      thread.appendChild(u);
+
+      const b = document.createElement('div');
+      b.className = 'bot-msg';
+      b.textContent = `收到你的需求！针对「${q}」，优先推荐 Willen House（£199/周起）、New Orient House（£235/周起）和 Chapter Aldgate（£270/周起）。需要我帮你按通勤时间与房型配置做详细对比吗？`;
+      thread.appendChild(b);
+
+      let back = document.getElementById('back-home-link');
+      if (!back) {
+        back = document.createElement('button');
+        back.id = 'back-home-link';
+        back.type = 'button';
+        back.className = 'back-home-link';
+        back.textContent = '← 返回首页';
+        back.onclick = returnHome;
+      }
+      thread.appendChild(back);
+
+      const scroller = document.getElementById('main-scroll');
+      scroller.scrollTop = scroller.scrollHeight;
+    }
+
+    function returnHome() {
+      document.getElementById('home-view').style.display = 'flex';
+      document.getElementById('chat-thread').classList.remove('active');
+      document.getElementById('main-scroll').scrollTop = 0;
+    }
+
     function handleUserSubmit(evt) {
       evt.preventDefault();
-      if (isStreaming) {
-        stopStreaming();
-        return;
-      }
       const ta = document.getElementById('chat-input');
       const val = ta.value.trim();
       if (!val) return;
       ta.value = '';
       autoGrow(ta);
-      const mode = val.includes('顾问') || val.includes('客服') ? 'advisor' : 'both';
-      sendChat(val, mode);
+      askAI(val);
+    }
+
+    function startNewChat() {
+      const id = 'chat_' + Date.now();
+      historyData.unshift({ id, group: '今天', title: '伦敦找房咨询', isHome: true });
+      activeChatId = id;
+      renderHistory();
+      closeOverlays();
+      document.getElementById('chat-thread').innerHTML = '';
+      returnHome();
     }
 
     renderPrompts();
-    renderHomeApartments();
+    renderApartments();
     renderHistory();
+    syncDraftUI();
+    syncReqEntryVisual();
   </script>
 </body>
 </html>

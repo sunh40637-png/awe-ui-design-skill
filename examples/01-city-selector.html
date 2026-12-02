@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=375, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>AWE · 搜索结果页 (375×812 小程序)</title>
+  <title>AWE · 选择城市 (375×812 小程序)</title>
   <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/regular/style.css" />
   <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/fill/style.css" />
   <style>
@@ -23,6 +23,7 @@
       --awe-color-text-body-secondary: #555555; /* Figma Variable: color/text/body_secondary */
       --awe-color-text-secondary: #666666;      /* Figma Variable: color/text/secondary */
       --awe-color-text-explain: #999999;        /* Figma Variable: color/text/explain */
+      --awe-color-text-warning: #FF304D;        /* Figma Variable: color/text/warning */
       --awe-color-text-brand: #FF304D;          /* Figma Variable: color/text/button_brand */
       --awe-color-text-white: #FFFFFF;          /* Figma Variable: color/text/button_white */
 
@@ -36,6 +37,7 @@
       --awe-color-page-background: #F3F3F5;     /* Figma Variable: color/other/page_background */
       --awe-color-card-white: #FFFFFF;          /* Figma Variable: color/other/card_background_white */
       --awe-color-card-subtle: #F5F5F5;         /* Figma Variable: color/other/card_card_background */
+      --awe-color-button-background: #F7F7F7;   /* Figma Variable: color/button/background */
       --awe-color-button-brand-soft: #FFE5E7;   /* Figma Variable: color/button/backgrond_brand_disabled */
       --awe-color-line: #E6E6E6;                /* Figma Variable: color/other/line */
       --awe-color-toast: rgba(10, 12, 14, 0.75);/* Figma Variable: color/other/toast */
@@ -47,6 +49,7 @@
       --awe-space-3a: 15px;                     /* Figma Variable: spacing 3a */
       --awe-space-4a: 20px;                     /* Figma Variable: spacing 4a */
       --awe-space-5a: 25px;                     /* Figma Variable: spacing 5a */
+      --awe-space-6a: 30px;                     /* Figma Variable: spacing 6a */
 
       /* Allowed Radii (exact Figma Variable bindings) */
       --awe-radius-2: 2px;                      /* Figma Variable: corners-2 */
@@ -97,7 +100,7 @@
       box-shadow: none; /* Flat Figma Artboard: no outer drop shadow */
     }
 
-    /* ==================== Top Chrome ==================== */
+    /* ==================== Top Chrome: Status Bar + Nav Bar ==================== */
     .mp-header {
       background: var(--awe-color-card-white);
       flex-shrink: 0;
@@ -190,18 +193,14 @@
     }
 
     /* ==================== Sticky Search Bar ==================== */
-    .search-bar-row {
+    .search-zone {
       padding: var(--awe-space-a) var(--awe-space-3a) var(--awe-space-2a);
       background: var(--awe-color-card-white);
-      display: flex;
-      align-items: center;
-      gap: var(--awe-space-2a);
+      border-bottom: 0.5px solid var(--awe-color-line);
       flex-shrink: 0;
     }
 
     .search-box {
-      flex: 1;
-      min-width: 0;
       height: 36px;
       background: var(--awe-color-page-background);
       border-radius: var(--awe-radius-pill);
@@ -259,72 +258,204 @@
       display: flex;
     }
 
-    /* F15s */
-    .search-submit-btn {
+    /* ==================== Split-Pane Country / City Selector ==================== */
+    .split-container {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      background: var(--awe-color-card-white);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Left Rail: Countries (120px) */
+    .country-rail {
+      width: 120px;
+      flex-shrink: 0;
+      background: var(--awe-color-page-background);
+      overflow-y: auto;
+      min-height: 0;
+      padding-bottom: var(--awe-space-4a);
+    }
+
+    .country-item {
+      position: relative;
+      width: 100%;
       border: none;
       background: transparent;
-      font-family: var(--awe-font-cn);
-      font-size: 15px;
-      font-weight: 600;
-      line-height: 1.5;
-      color: var(--awe-color-text-brand);
-      padding: var(--awe-space-a) 2px;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    .search-submit-btn:active {
-      opacity: 0.7;
-    }
-
-    /* ==================== Category Tabs ==================== */
-    .category-tabs {
-      position: relative;
+      padding: 13px var(--awe-space-2a) 13px var(--awe-space-3a);
+      text-align: left;
       display: flex;
-      align-items: center;
-      padding: 0 var(--awe-space-3a);
-      gap: var(--awe-space-4a);
-      overflow-x: auto;
+      flex-direction: column;
+      gap: var(--awe-space-1);
+      cursor: pointer;
+      transition: background 0.14s ease;
+    }
+
+    .country-item.active {
       background: var(--awe-color-card-white);
-      border-bottom: 0.5px solid var(--awe-color-line);
-      flex-shrink: 0;
+    }
+
+    .country-item.active::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 3px;
+      height: 20px;
+      border-radius: 0 var(--awe-radius-2) var(--awe-radius-2) 0;
+      background: var(--awe-color-text-brand);
     }
 
     /* F14r / F14s */
-    .cat-tab {
-      position: relative;
-      border: none;
-      background: transparent;
-      padding: 8px 0 10px;
-      font-family: var(--awe-font-cn);
+    .country-cn {
       font-size: 14px;
       font-weight: 400;
       line-height: 1.5;
       color: var(--awe-color-text-secondary);
-      white-space: nowrap;
-      flex-shrink: 0;
-      cursor: pointer;
     }
 
-    .cat-tab.active {
+    .country-item.active .country-cn {
       font-weight: 600;
       color: var(--awe-color-text-title);
     }
 
-    .cat-tab.active::after {
-      content: "";
-      position: absolute;
-      left: 50%;
-      bottom: 0;
-      transform: translateX(-50%);
-      width: 20px;
-      height: 3px;
-      border-radius: var(--awe-radius-pill);
-      background: var(--awe-color-text-brand);
+    /* F11r */
+    .country-en {
+      font-family: var(--awe-font-en);
+      font-size: 11px;
+      font-weight: 400;
+      line-height: 1.5;
+      color: var(--awe-color-text-explain);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    /* ==================== Results Scroll List ==================== */
-    .results-scroll {
+    .country-item.active .country-en {
+      color: var(--awe-color-text-secondary);
+    }
+
+    /* Right Pane: Cities */
+    .city-pane {
+      flex: 1;
+      min-width: 0;
+      min-height: 0;
+      overflow-y: auto;
+      background: var(--awe-color-card-white);
+      padding: 0 var(--awe-space-3a) var(--awe-space-5a);
+    }
+
+    .city-pane-header {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      background: rgba(255, 255, 255, 0.96);
+      padding: 12px 0 8px;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      border-bottom: 0.5px solid var(--awe-color-line);
+    }
+
+    /* F12s */
+    .pane-country-label {
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.5;
+      color: var(--awe-color-text-explain);
+    }
+
+    /* F11r */
+    .pane-city-count {
+      font-family: var(--awe-font-en);
+      font-variant-numeric: tabular-nums;
+      font-size: 11px;
+      font-weight: 400;
+      line-height: 1.5;
+      color: var(--awe-color-text-explain);
+    }
+
+    .city-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .city-row {
+      width: 100%;
+      border: none;
+      background: transparent;
+      padding: 13px 0;
+      border-bottom: 0.5px solid var(--awe-color-line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--awe-space-2a);
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .city-row:last-child {
+      border-bottom: none;
+    }
+
+    .city-row:active {
+      opacity: 0.65;
+    }
+
+    .city-names {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--awe-space-1);
+    }
+
+    /* F15r / F15s */
+    .city-cn {
+      font-size: 15px;
+      font-weight: 400;
+      line-height: 1.5;
+      color: var(--awe-color-text-title);
+    }
+
+    .city-row.selected .city-cn {
+      font-weight: 600;
+      color: var(--awe-color-text-brand);
+    }
+
+    /* F12r */
+    .city-en {
+      font-family: var(--awe-font-en);
+      font-size: 12px;
+      font-weight: 400;
+      line-height: 1.5;
+      color: var(--awe-color-text-explain);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .city-row.selected .city-en {
+      color: var(--awe-color-text-brand);
+      opacity: 0.85;
+    }
+
+    .city-check {
+      font-size: 18px;
+      color: var(--awe-color-icon-brand);
+      flex-shrink: 0;
+      opacity: 0;
+    }
+
+    .city-row.selected .city-check {
+      opacity: 1;
+    }
+
+    /* ==================== Search Results View ==================== */
+    .search-results {
       flex: 1;
       min-height: 0;
       overflow-y: auto;
@@ -336,10 +467,11 @@
       width: 100%;
       border: none;
       background: transparent;
-      padding: 14px 0;
+      padding: 13px 0;
       border-bottom: 0.5px solid var(--awe-color-line);
       display: flex;
-      align-items: flex-start;
+      align-items: center;
+      justify-content: space-between;
       gap: var(--awe-space-2a);
       text-align: left;
       cursor: pointer;
@@ -353,96 +485,26 @@
       opacity: 0.65;
     }
 
-    .type-icon-box {
-      width: 28px;
-      height: 28px;
-      margin-top: 1px;
-      border-radius: var(--awe-radius-6);
-      background: var(--awe-color-card-subtle);
-      color: var(--awe-color-icon-ashen);
-      font-size: 15px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .type-icon-box.is-city {
-      background: var(--awe-color-button-brand-soft);
-      color: var(--awe-color-icon-brand);
-    }
-
-    .result-main {
-      flex: 1;
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-    }
-
-    .result-top-line {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: var(--awe-space-2a);
-    }
-
-    /* F15s */
-    .result-cn {
-      font-size: 15px;
-      font-weight: 600;
-      line-height: 1.5;
-      color: var(--awe-color-text-title);
-      min-width: 0;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
-    /* F12r */
-    .result-count {
-      font-family: var(--awe-font-en);
-      font-variant-numeric: tabular-nums;
-      font-size: 12px;
-      font-weight: 400;
-      line-height: 1.5;
-      color: var(--awe-color-text-secondary);
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    .result-count.zero {
-      color: var(--awe-color-text-explain);
-    }
-
-    .result-count.price {
-      font-weight: 600;
-      color: var(--awe-color-text-brand);
-    }
-
-    /* F12r */
-    .result-en {
-      font-family: var(--awe-font-en);
+    .result-country {
       font-size: 12px;
       font-weight: 400;
       line-height: 1.5;
       color: var(--awe-color-text-explain);
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
+      flex-shrink: 0;
     }
 
     .hl {
       color: var(--awe-color-text-brand);
+      font-weight: 600;
     }
 
     .empty-state {
-      padding: 75px var(--awe-space-4a);
+      padding: 70px var(--awe-space-4a);
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: var(--awe-space-2a);
+      color: var(--awe-color-text-explain);
       text-align: center;
     }
 
@@ -451,6 +513,7 @@
       color: var(--awe-color-icon-explain);
     }
 
+    /* F14r */
     .empty-title {
       font-size: 14px;
       font-weight: 400;
@@ -458,6 +521,7 @@
       color: var(--awe-color-text-secondary);
     }
 
+    /* F12r */
     .empty-sub {
       font-size: 12px;
       font-weight: 400;
@@ -465,7 +529,7 @@
       color: var(--awe-color-text-explain);
     }
 
-    /* ==================== Home Indicator ==================== */
+    /* ==================== Bottom Home Indicator ==================== */
     .ios-home-indicator {
       height: 34px;
       background: var(--awe-color-card-white);
@@ -500,17 +564,20 @@
       pointer-events: none;
       transition: opacity 0.16s ease;
       z-index: 30;
-      max-width: 280px;
-      text-align: center;
+      white-space: nowrap;
     }
 
     .toast.show {
       opacity: 1;
     }
+  
+    @media (max-width: 420px) {
+      body { padding: 0 !important; margin: 0 !important; background: #FFFFFF !important; align-items: flex-start !important; justify-content: flex-start !important; }
+    }
   </style>
 </head>
 <body>
-  <main class="ios-device" aria-label="AWE 搜索结果页">
+  <main class="ios-device" aria-label="AWE 选择城市">
     <!-- Top Chrome (Replace with native Figma component: node-id=7088-8806) -->
     <header class="mp-header" data-figma-native-chrome="7088-8806">
       <div class="ios-status-bar" aria-label="iOS 状态栏" style="padding:0;height:44px;color:#333333;">
@@ -528,10 +595,10 @@
       </div>
 
       <nav class="mp-nav-bar" aria-label="页面导航栏">
-        <button class="nav-back-btn" type="button" aria-label="返回" onclick="showToast('返回搜索页')">
+        <button class="nav-back-btn" type="button" aria-label="返回" onclick="showToast('返回上一页')">
           <i class="ph ph-caret-left" aria-hidden="true"></i>
         </button>
-        <h1 class="nav-title">搜索</h1>
+        <h1 class="nav-title">选择城市</h1>
         <div class="mp-capsule" aria-hidden="true">
           <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor">
             <circle cx="4" cy="9" r="1.4"/>
@@ -547,32 +614,38 @@
       </nav>
     </header>
 
-    <!-- Sticky Search Bar -->
-    <section class="search-bar-row" aria-label="搜索输入框">
+    <!-- Search Bar -->
+    <section class="search-zone" aria-label="搜索城市">
       <div class="search-box">
         <i class="ph ph-magnifying-glass search-icon" aria-hidden="true"></i>
         <input
           id="search-input"
           class="search-input"
           type="text"
-          value="伦敦"
-          placeholder="搜索城市、学校或房源"
+          placeholder="搜索城市"
           autocomplete="off"
-          oninput="handleInput(this.value)"
-          onkeydown="if(event.key==='Enter') renderResults()"
+          oninput="handleSearch(this.value)"
         />
-        <button id="search-clear" class="search-clear visible" type="button" aria-label="清空" onclick="clearSearch()">
+        <button id="search-clear" class="search-clear" type="button" aria-label="清空搜索" onclick="clearSearch()">
           <i class="ph-fill ph-x-circle" aria-hidden="true"></i>
         </button>
       </div>
-      <button class="search-submit-btn" type="button" onclick="renderResults()">搜索</button>
     </section>
 
-    <!-- 6 Category Tabs -->
-    <nav id="category-tabs" class="category-tabs" role="tablist" aria-label="结果分类"></nav>
+    <!-- Split-Pane Country & City Picker -->
+    <section id="split-view" class="split-container" aria-label="国家与城市列表">
+      <aside id="country-rail" class="country-rail" role="tablist" aria-label="国家列表"></aside>
+      <div class="city-pane">
+        <div class="city-pane-header">
+          <span id="pane-country-label" class="pane-country-label">英国 · United Kingdom</span>
+          <span id="pane-city-count" class="pane-city-count">9 个城市</span>
+        </div>
+        <div id="city-list" class="city-list" role="tabpanel"></div>
+      </div>
+    </section>
 
-    <!-- Results List -->
-    <section id="results-scroll" class="results-scroll" aria-label="搜索结果列表"></section>
+    <!-- Live Search Results -->
+    <section id="search-results" class="search-results hidden" aria-label="搜索结果"></section>
 
     <!-- Home Indicator (Replace with native Figma component: node-id=7088-8807) -->
     <div class="ios-home-indicator" data-figma-native-chrome="7088-8807" aria-hidden="true" style="padding:0;height:34px;color:#222222;">
@@ -585,125 +658,115 @@
   </main>
 
   <script>
-    const TABS = [
-      { id: 'all', label: '全部' },
-      { id: 'city', label: '城市' },
-      { id: 'school', label: '学校' },
-      { id: 'listing', label: '房源' },
-      { id: 'sublet', label: '转租' },
-      { id: 'supplier', label: '供应' }
-    ];
-
-    const ICON_MAP = {
-      city: 'ph-map-pin',
-      school: 'ph-graduation-cap',
-      listing: 'ph-buildings',
-      sublet: 'ph-arrows-left-right',
-      supplier: 'ph-storefront'
-    };
-
-    const DATASET = [
+    const REGIONS = [
       {
-        type: 'city',
-        cn: '伦敦，英国',
-        en: 'London, United Kingdom',
-        countText: '2428 套房源',
-        countNum: 2428
+        id: 'uk',
+        cn: '英国',
+        en: 'United Kingdom',
+        cities: [
+          { cn: '伦敦', en: 'London' },
+          { cn: '伯明翰', en: 'Birmingham' },
+          { cn: '莱斯特', en: 'Leicester' },
+          { cn: '诺丁汉', en: 'Nottingham' },
+          { cn: '利物浦', en: 'Liverpool' },
+          { cn: '考文垂', en: 'Coventry' },
+          { cn: '谢菲尔德', en: 'Sheffield' },
+          { cn: '利兹', en: 'Leeds' },
+          { cn: '纽卡斯尔', en: 'Newcastle upon Tyne' }
+        ]
       },
       {
-        type: 'school',
-        cn: '(UOL) 伦敦大学',
-        en: '(UOL) University of London',
-        countText: '2309 套房源',
-        countNum: 2309
+        id: 'au',
+        cn: '澳大利亚',
+        en: 'Australia',
+        cities: [
+          { cn: '悉尼', en: 'Sydney' },
+          { cn: '墨尔本', en: 'Melbourne' },
+          { cn: '布里斯班', en: 'Brisbane' },
+          { cn: '阿德莱德', en: 'Adelaide' },
+          { cn: '珀斯', en: 'Perth' },
+          { cn: '堪培拉', en: 'Canberra' }
+        ]
       },
       {
-        type: 'school',
-        cn: '伦敦大学地理系',
-        en: 'UCL University College London, Department of Geography',
-        countText: '0 套房源',
-        countNum: 0
+        id: 'us',
+        cn: '美国',
+        en: 'United States',
+        cities: [
+          { cn: '纽约', en: 'New York' },
+          { cn: '波士顿', en: 'Boston' },
+          { cn: '洛杉矶', en: 'Los Angeles' },
+          { cn: '芝加哥', en: 'Chicago' },
+          { cn: '旧金山', en: 'San Francisco' },
+          { cn: '西雅图', en: 'Seattle' }
+        ]
       },
       {
-        type: 'school',
-        cn: '(UWL) 西伦敦大学',
-        en: '(UWL) University of West London',
-        countText: '2307 套房源',
-        countNum: 2307
+        id: 'ca',
+        cn: '加拿大',
+        en: 'Canada',
+        cities: [
+          { cn: '多伦多', en: 'Toronto' },
+          { cn: '温哥华', en: 'Vancouver' },
+          { cn: '蒙特利尔', en: 'Montreal' },
+          { cn: '滑铁卢', en: 'Waterloo' },
+          { cn: '渥太华', en: 'Ottawa' }
+        ]
       },
       {
-        type: 'school',
-        cn: '(UCL) 伦敦大学管院',
-        en: '(UCL) UCL School of Management',
-        countText: '2309 套房源',
-        countNum: 2309
+        id: 'sg',
+        cn: '新加坡',
+        en: 'Singapore',
+        cities: [
+          { cn: '新加坡', en: 'Singapore' }
+        ]
       },
       {
-        type: 'school',
-        cn: '伦敦大学高级研究学院',
-        en: 'London University, School of Advanced Study',
-        countText: '2309 套房源',
-        countNum: 2309
+        id: 'cn',
+        cn: '中国',
+        en: 'China',
+        cities: [
+          { cn: '香港', en: 'Hong Kong' },
+          { cn: '澳门', en: 'Macau' },
+          { cn: '上海', en: 'Shanghai' },
+          { cn: '北京', en: 'Beijing' }
+        ]
       },
       {
-        type: 'school',
-        cn: '伦敦大学哲学系',
-        en: 'UCL University College London, Department of Philosophy',
-        countText: '2309 套房源',
-        countNum: 2309
+        id: 'kr',
+        cn: '韩国',
+        en: 'Korea',
+        cities: [
+          { cn: '首尔', en: 'Seoul' },
+          { cn: '釜山', en: 'Busan' },
+          { cn: '仁川', en: 'Incheon' }
+        ]
       },
       {
-        type: 'listing',
-        cn: 'Somerset Court · 伦敦 1 区',
-        en: 'Somerset Court, London WC1H · 近 UCL 主校区',
-        countText: '£452 起/周',
-        isPrice: true
+        id: 'jp',
+        cn: '日本',
+        en: 'Japan',
+        cities: [
+          { cn: '东京', en: 'Tokyo' },
+          { cn: '大阪', en: 'Osaka' },
+          { cn: '京都', en: 'Kyoto' },
+          { cn: '名古屋', en: 'Nagoya' }
+        ]
       },
       {
-        type: 'listing',
-        cn: 'Hayloft Point · 伦敦 1 区',
-        en: 'Hayloft Point, London E1 · 步行至 Aldgate 地铁站',
-        countText: '£330 起/周',
-        isPrice: true
-      },
-      {
-        type: 'listing',
-        cn: 'iQ Tufnell House · 伦敦 2 区',
-        en: 'iQ Tufnell House, London N7 · 评分 4.0',
-        countText: '£309 起/周',
-        isPrice: true
-      },
-      {
-        type: 'sublet',
-        cn: '伦敦象堡带阳台 Studio 转租',
-        en: 'Elephant & Castle · 2027.06 – 2027.09 官方合同转租',
-        countText: '£365 /周',
-        isPrice: true
-      },
-      {
-        type: 'sublet',
-        cn: '伦敦 1 区 UCL 步行 15 分钟 En-suite 转租',
-        en: 'Bloomsbury · 独立卫浴 · 全包 Bills',
-        countText: '£310 /周',
-        isPrice: true
-      },
-      {
-        type: 'supplier',
-        cn: 'iQ Student Accommodation（伦敦）',
-        en: '英国头部学生公寓品牌 · 伦敦 15 栋在租公寓',
-        countText: '15 栋公寓',
-        countNum: 15
-      },
-      {
-        type: 'supplier',
-        cn: 'Unite Students（伦敦）',
-        en: '英国上市学生公寓供应商 · 伦敦 24 栋在租公寓',
-        countText: '24 栋公寓',
-        countNum: 24
+        id: 'nz',
+        cn: '新西兰',
+        en: 'New Zealand',
+        cities: [
+          { cn: '奥克兰', en: 'Auckland' },
+          { cn: '惠灵顿', en: 'Wellington' },
+          { cn: '基督城', en: 'Christchurch' }
+        ]
       }
     ];
 
-    let activeTab = 'all';
+    let activeCountryId = 'uk';
+    let selectedCityKey = 'uk:London';
     let toastTimer = null;
 
     function showToast(msg) {
@@ -725,89 +788,136 @@
       return safe.replace(regex, '<span class="hl">$1</span>');
     }
 
-    function renderTabs() {
-      const wrap = document.getElementById('category-tabs');
-      wrap.innerHTML = TABS.map(t => `
+    function renderCountries() {
+      const rail = document.getElementById('country-rail');
+      rail.innerHTML = REGIONS.map(r => `
         <button
-          class="cat-tab ${t.id === activeTab ? 'active' : ''}"
+          class="country-item ${r.id === activeCountryId ? 'active' : ''}"
           type="button"
           role="tab"
-          aria-selected="${t.id === activeTab}"
-          onclick="switchTab('${t.id}')"
-        >${t.label}</button>
+          aria-selected="${r.id === activeCountryId}"
+          onclick="selectCountry('${r.id}')"
+        >
+          <span class="country-cn">${r.cn}</span>
+          <span class="country-en">${r.en}</span>
+        </button>
       `).join('');
     }
 
-    function switchTab(id) {
-      activeTab = id;
-      renderTabs();
-      renderResults();
-      document.getElementById('results-scroll').scrollTop = 0;
-    }
+    function renderCities() {
+      const region = REGIONS.find(r => r.id === activeCountryId);
+      if (!region) return;
 
-    function handleInput(val) {
-      document.getElementById('search-clear').classList.toggle('visible', val.trim().length > 0);
-      renderResults();
-    }
+      document.getElementById('pane-country-label').textContent = `${region.cn} · ${region.en}`;
+      document.getElementById('pane-city-count').textContent = `${region.cities.length} 个城市`;
 
-    function clearSearch() {
-      const input = document.getElementById('search-input');
-      input.value = '';
-      handleInput('');
-      input.focus();
-    }
-
-    function renderResults() {
-      const query = document.getElementById('search-input').value.trim();
-      const qLower = query.toLowerCase();
-      const container = document.getElementById('results-scroll');
-
-      const filtered = DATASET.filter(item => {
-        // In 'all' tab with default '伦敦', prioritize the exact 7 primary city+school rows first, then listings/sublets/suppliers
-        if (activeTab !== 'all' && item.type !== activeTab) return false;
-        if (!qLower) return true;
-        return item.cn.toLowerCase().includes(qLower) || item.en.toLowerCase().includes(qLower);
-      });
-
-      if (filtered.length === 0) {
-        container.innerHTML = `
-          <div class="empty-state">
-            <i class="ph ph-magnifying-glass" aria-hidden="true"></i>
-            <span class="empty-title">未找到与“${escapeHtml(query)}”相关的结果</span>
-            <span class="empty-sub">试试切换上方分类标签，或更换中英文关键词</span>
-          </div>
-        `;
-        return;
-      }
-
-      container.innerHTML = filtered.map(item => {
-        const iconClass = ICON_MAP[item.type] || 'ph-magnifying-glass';
-        const countClass = item.isPrice
-          ? 'result-count price'
-          : (item.countNum === 0 ? 'result-count zero' : 'result-count');
+      const list = document.getElementById('city-list');
+      list.innerHTML = region.cities.map(c => {
+        const key = `${region.id}:${c.en}`;
+        const isSelected = key === selectedCityKey;
         return `
           <button
-            class="result-row"
+            class="city-row ${isSelected ? 'selected' : ''}"
             type="button"
-            onclick="showToast('进入：${item.cn.replace(/'/g, "\\'")}')"
+            onclick="selectCity('${region.id}', '${c.cn}', '${c.en}')"
           >
-            <span class="type-icon-box ${item.type === 'city' ? 'is-city' : ''}" aria-hidden="true">
-              <i class="ph ${iconClass}"></i>
+            <span class="city-names">
+              <span class="city-cn">${c.cn}</span>
+              <span class="city-en">${c.en}</span>
             </span>
-            <span class="result-main">
-              <span class="result-top-line">
-                <span class="result-cn">${highlightText(item.cn, query)}</span>
-                <span class="${countClass}">${escapeHtml(item.countText)}</span>
-              </span>
-              <span class="result-en">${highlightText(item.en, query)}</span>
-            </span>
+            <i class="ph-fill ph-check-circle city-check" aria-hidden="true"></i>
           </button>
         `;
       }).join('');
     }
 
-    renderTabs();
-    renderResults();
+    function selectCountry(id) {
+      activeCountryId = id;
+      renderCountries();
+      renderCities();
+      document.querySelector('.city-pane').scrollTop = 0;
+    }
+
+    function selectCity(countryId, cn, en) {
+      activeCountryId = countryId;
+      selectedCityKey = `${countryId}:${en}`;
+      renderCountries();
+      renderCities();
+      showToast(`已切换至：${cn}`);
+    }
+
+    function handleSearch(raw) {
+      const query = raw.trim();
+      const clearBtn = document.getElementById('search-clear');
+      const splitView = document.getElementById('split-view');
+      const resultsView = document.getElementById('search-results');
+
+      clearBtn.classList.toggle('visible', query.length > 0);
+
+      if (!query) {
+        splitView.classList.remove('hidden');
+        resultsView.classList.add('hidden');
+        return;
+      }
+
+      splitView.classList.add('hidden');
+      resultsView.classList.remove('hidden');
+
+      const qLower = query.toLowerCase();
+      const matches = [];
+      REGIONS.forEach(r => {
+        r.cities.forEach(c => {
+          if (
+            c.cn.toLowerCase().includes(qLower) ||
+            c.en.toLowerCase().includes(qLower) ||
+            r.cn.toLowerCase().includes(qLower) ||
+            r.en.toLowerCase().includes(qLower)
+          ) {
+            matches.push({ region: r, city: c });
+          }
+        });
+      });
+
+      if (matches.length === 0) {
+        resultsView.innerHTML = `
+          <div class="empty-state">
+            <i class="ph ph-map-pin-line" aria-hidden="true"></i>
+            <span class="empty-title">未找到“${escapeHtml(query)}”相关城市</span>
+            <span class="empty-sub">试试输入城市中文名或英文名，如 London、悉尼</span>
+          </div>
+        `;
+        return;
+      }
+
+      resultsView.innerHTML = matches.map(({ region, city }) => `
+        <button
+          class="result-row"
+          type="button"
+          onclick="pickFromSearch('${region.id}', '${city.cn}', '${city.en}')"
+        >
+          <span class="city-names">
+            <span class="city-cn">${highlightText(city.cn, query)}</span>
+            <span class="city-en">${highlightText(city.en, query)}</span>
+          </span>
+          <span class="result-country">${region.cn}</span>
+        </button>
+      `).join('');
+    }
+
+    function pickFromSearch(countryId, cn, en) {
+      clearSearch();
+      selectCity(countryId, cn, en);
+    }
+
+    function clearSearch() {
+      const input = document.getElementById('search-input');
+      input.value = '';
+      handleSearch('');
+      input.focus();
+    }
+
+    renderCountries();
+    renderCities();
   </script>
 </body>
 </html>
