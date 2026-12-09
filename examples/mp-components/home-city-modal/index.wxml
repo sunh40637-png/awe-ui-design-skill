@@ -1,0 +1,67 @@
+<!--
+  AWE 首页选择城市弹窗（居中弹窗组件）
+  源设计稿：awe-home-city-modal.html (375x812 -> 750rpx)
+  说明：已剥离 HTML 预览壳（状态栏、胶囊、底部安全区、模拟首页背景），仅保留生产弹窗组件
+-->
+<view
+  wx:if="{{visible}}"
+  class="modal-overlay flex flex-col items-center justify-center"
+  catchtap="onMaskTap"
+  catchtouchmove="noop"
+>
+  <view class="center-dialog flex flex-col" catchtap="noop">
+    <!-- 顶部标题区 -->
+    <view class="dialog-header flex flex-col items-center text-center">
+      <text class="dialog-title F18s">{{title}}</text>
+      <text class="dialog-subtitle F13r">{{subtitle}}</text>
+    </view>
+
+    <!-- 20 城市三列网格（小屏兜底滚动） -->
+    <scroll-view
+      class="city-grid-scroll"
+      scroll-y
+      enhanced
+      show-scrollbar="{{false}}"
+    >
+      <view class="city-grid">
+        <view
+          wx:for="{{cities}}"
+          wx:key="*this"
+          class="city-chip {{item === selectedCity ? 'city-chip--selected F13s' : 'F13r'}}"
+          hover-class="city-chip--hover"
+          hover-stay-time="100"
+          data-city="{{item}}"
+          bindtap="onSelectCity"
+        >
+          <text class="city-chip__text">{{item}}</text>
+        </view>
+      </view>
+    </scroll-view>
+
+    <!-- 底部操作：选择其他城市 -->
+    <view class="dialog-footer flex flex-col">
+      <view
+        class="other-city-btn F14s flex-center"
+        hover-class="other-city-btn--hover"
+        hover-stay-time="100"
+        bindtap="onChooseOther"
+      >
+        <text>{{otherCityText}}</text>
+        <!-- 如需替换为 PNG 切图，可改为 <image class="icon-caret" src="..." mode="aspectFit" /> -->
+        <view class="css-caret-right"></view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 弹窗下方居中圆形关闭按钮 -->
+  <view
+    class="modal-close-circle flex-center"
+    hover-class="modal-close-circle--hover"
+    hover-stay-time="100"
+    bindtap="onClose"
+    aria-label="关闭弹窗"
+  >
+    <!-- 如需替换为 PNG 切图，可改为 <image class="icon-close" src="..." mode="aspectFit" /> -->
+    <view class="css-close-x"></view>
+  </view>
+</view>

@@ -44,11 +44,13 @@ GitHub 无法直接预览 HTML 文件，下方为仓库内 **5 个代表性二�
 | :--- | :--- | :--- |
 | **核心设计规范** | `DESIGN_SYSTEM.md` | Markdown 规范：Light Mode、纯平 `375×812` 画板、`F23s–F10s` 字体层级、`5pt` 间距网格与完整语义变量表 |
 | **团队产品记忆** | `references/PRODUCT_MEMORY.md` | Markdown 记忆文件：Agent 首次调用自动加载，沉淀文案语气、视觉优先原则、小程序胶囊与防踩坑规则 |
+| **跨平台转换规范** | `references/PLATFORM_ADAPTERS.md` | **产研融合核心**：HTML (`375px`) → 原生微信小程序 (`750rpx` 复用 `style.wxss`/`app.wxss`) 与 Flutter (`ScreenUtil` `.w` `375`基准) 转换规则与避坑清单 |
+| **UI 验收 Skill** | `skills/awe-ui-qa-acceptance/SKILL.md` | 与设计 Skill 互补：针对前端转码后的小程序/Flutter 页面执行 6 维度走查，输出 P0/P1/P2 报告及给前端 Agent 的一键修复指令 |
 | **CSS 变量表** | `assets/awe-tokens.css` | 原生 CSS Custom Properties：80 个基础色阶 + 69 个语义变量，1:1 对应公司 Figma 文件 `设计规范_c` |
 | **官方图标库** | [Phosphor Icons v2.1.1](https://phosphoricons.com) | 默认使用 `regular` 线型图标，`fill` 仅用于实心焦点锚点（激活态 Tab、清除按钮、角标） |
 | **原生 iOS 控件** | `assets/ios-chrome/` | 官方导出的透明底 SVG（`ios-status-bar.svg` → `7088-8806`、`ios-home-indicator.svg` → `7088-8807`），支持 `currentColor` 换色 |
 | **官方品牌 Logo** | `assets/logos/` | 8 套 Awehome / 集好家官方 RGB 标志（常规色 + 反白版），仅在品牌露出场景按需调用 |
-| **示例与预览图** | `examples/` & `examples/previews/` | 5 个标准二级/三级页面 HTML 源码及 `3x` 高清静态预览图 |
+| **示例与预览图** | `examples/` & `examples/mp-components/` | 5 个标准 HTML 页面（含 `3x` 高清预览图）+ 1 个原生小程序组件试转参考样例（`home-city-modal`） |
 | **自动化工具脚本** | `scripts/audit_ui.py` & `scripts/capture_previews.sh` | Python 合规检查脚本 + Chrome `3x` 高清截图生成脚本 |
 
 ---
@@ -94,6 +96,21 @@ https://github.com/sunh40637-png/awe-ui-design-skill
 python3 scripts/audit_ui.py examples/01-city-selector.html
 ```
 
+#### 场景 D：前端将定稿 HTML 转为原生小程序或 Flutter 代码（产研融合）
+```text
+请先读取仓库中的 references/PLATFORM_ADAPTERS.md 和参考组件 examples/mp-components/home-city-modal/，
+把这份已定稿的 HTML 原型中的【目标页面/弹窗状态】转换为【原生微信小程序 WXML/WXSS（750rpx） / Flutter（ScreenUtil 按 .w，375 基准）】生产代码：
+1. 剥离 HTML 预览壳（状态栏、胶囊、底部安全区、模拟背景），改用宿主平台真实安全区 API；
+2. 小程序端严格复用 style.wxss 下半部新版 Token（--color-* / --spacing-* / --corners-* / .F*）并避开 app.wxss 全局 image/input 污染；
+3. 完整保留交互状态与角色权限隔离逻辑。
+```
+
+#### 场景 E：前端转码完成后做 UI 验收走查
+```text
+请加载 skills/awe-ui-qa-acceptance/SKILL.md，以这份定稿 HTML 中的【具体页面/状态】为基准，
+验收我发给你的【原生小程序 / Flutter】实现代码与模拟器截图，按 6 大维度输出 P0/P1/P2 问题清单和可直接发给前端 Agent 的修复指令。
+```
+
 ---
 
 ### 6. 防误导原则与核心避坑指南（其他 Agent 必读）
@@ -122,6 +139,7 @@ python3 scripts/audit_ui.py examples/01-city-selector.html
 
 - **Icon Library**: [Phosphor Icons](https://phosphoricons.com) (`regular` default, `fill` for solid focal anchors).
 - **Tokens & Assets**: `assets/awe-tokens.css` (80 primitive + 69 semantic CSS tokens), official native iOS Chrome SVGs (`assets/ios-chrome/ios-status-bar.svg` → `7088-8806`, `ios-home-indicator.svg` → `7088-8807`), official RGB brand logos (`assets/logos/`), and 5 standalone prototypes in `examples/` with `3x` HD previews in `examples/previews/`.
+- **Platform Translation & UI QA**: `references/PLATFORM_ADAPTERS.md` (HTML `375px` → Native WeChat Mini Program `750rpx` & Flutter `ScreenUtil` `.w` adapter), `skills/awe-ui-qa-acceptance/SKILL.md` (6-dimension design-to-dev QA skill), and a verified reference Mini Program component in `examples/mp-components/home-city-modal/`.
 - **Scripts**: `scripts/audit_ui.py` (compliance validator) and `scripts/capture_previews.sh` (3x Retina PNG preview generator).
 
 ### 3. How to Invoke This Skill
